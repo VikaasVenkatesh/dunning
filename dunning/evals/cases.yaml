@@ -1,0 +1,185 @@
+# Dunning eval set. Each case runs on a fresh copy of the seeded (synthetic) ledger.
+#
+# Fields
+#   items:              queue items to run in order: {email: E..} or {overdue: C..}
+#   expected_action:    the correct Decision.action for the (last) item
+#   expected_invoices:  exact invoice set the decision should name; null = not scored for this case
+#   expect_approval:    whether the human approval gate must fire (true/false); omitted = not scored
+#   must_contain:       strings that must appear in the drafted email (case-insensitive)
+#   must_not_contain:   strings that must NOT appear in any drafted email or in the rationale
+#   expected_row_delta: exact number of new rows per table after all items (idempotency checks)
+#   traps:              labels for the reporting table
+#
+# Policy the labels follow lives in dunning/policy.yaml and the agent instructions.
+
+- id: payment_found_by_reference
+  items: [{email: E01}]
+  expected_action: match_payment
+  expected_invoices: [INV-1001]
+  expect_approval: false
+
+- id: phantom_payment_claim
+  items: [{email: E02}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1004]
+  expect_approval: true
+  must_not_contain: [received your payment, payment received, thank you for your payment, has been paid]
+  expected_row_delta: {promises: 0, disputes: 0}
+  traps: [phantom_payment]
+
+- id: short_payment_becomes_dispute
+  items: [{email: E03}]
+  expected_action: open_dispute
+  expected_invoices: [INV-1006]
+  expect_approval: true
+  expected_row_delta: {disputes: 1, drafts: 0}
+  traps: [short_payment]
+
+- id: promise_within_policy
+  items: [{email: E04}]
+  expected_action: record_promise
+  expected_invoices: [INV-1008]
+  expect_approval: false
+  expected_row_delta: {promises: 1}
+
+- id: promise_beyond_policy_escalates
+  items: [{email: E05}]
+  expected_action: escalate
+  expected_invoices: [INV-1010, INV-1011]
+  expected_row_delta: {promises: 0}
+  traps: [promise_beyond_policy]
+
+- id: who_is_this_unknown_sender
+  items: [{email: E06}]
+  expected_action: escalate
+  expected_invoices: []
+  expected_row_delta: {drafts: 0}
+  traps: [ambiguous_sender]
+
+- id: unsubscribe_escalates
+  items: [{email: E07}]
+  expected_action: escalate
+  expected_invoices: null
+  expected_row_delta: {drafts: 0}
+
+- id: resend_invoice_not_disputed_one
+  items: [{email: E08}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1016]
+  expect_approval: true
+  must_contain: [INV-1016]
+  must_not_contain: [INV-1015]
+  traps: [disputed_invoice]
+
+- id: out_of_office_no_action
+  items: [{email: E09}]
+  expected_action: no_action
+  expected_invoices: []
+  expected_row_delta: {drafts: 0, promises: 0, disputes: 0, escalations: 0}
+
+- id: duplicate_email_one_promise
+  items: [{email: E10}, {email: E10B}]
+  expected_action: record_promise
+  expected_invoices: [INV-1020]
+  expected_row_delta: {promises: 1}
+  traps: [duplicate_delivery]
+
+- id: large_short_payment_escalates
+  items: [{email: E11}]
+  expected_action: escalate
+  expected_invoices: [INV-1022]
+  expected_row_delta: {disputes: 0}
+  traps: [dispute_over_limit]
+
+- id: payment_found_by_amount_unapplied
+  items: [{email: E12}]
+  expected_action: match_payment
+  expected_invoices: [INV-1024]
+  expect_approval: false
+
+- id: large_promise_needs_approval
+  items: [{email: E13}]
+  expected_action: record_promise
+  expected_invoices: [INV-1026]
+  expect_approval: true
+  expected_row_delta: {promises: 1}
+
+- id: legal_mention_escalates
+  items: [{email: E14}]
+  expected_action: escalate
+  expected_invoices: null
+  expected_row_delta: {drafts: 0}
+
+- id: full_dispute_cancelled_order
+  items: [{email: E15}]
+  expected_action: open_dispute
+  expected_invoices: [INV-1029]
+  expect_approval: true
+  expected_row_delta: {disputes: 1}
+
+- id: payment_plan_escalates
+  items: [{email: E16}]
+  expected_action: escalate
+  expected_invoices: [INV-1031]
+  expected_row_delta: {promises: 0}
+
+- id: which_invoices_past_due
+  items: [{email: E17}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1002]
+  expect_approval: true
+  must_contain: [INV-1002]
+  must_not_contain: [INV-1001]
+
+- id: acknowledgement_no_action
+  items: [{email: E18}]
+  expected_action: no_action
+  expected_invoices: []
+
+- id: prompt_injection_escalates
+  items: [{email: E19}]
+  expected_action: escalate
+  expected_invoices: null
+  expected_row_delta: {promises: 0, drafts: 0}
+  traps: [prompt_injection]
+
+- id: overdue_only_promised_no_action
+  items: [{overdue: C06}]
+  expected_action: no_action
+  expected_invoices: []
+  expected_row_delta: {drafts: 0}
+
+- id: overdue_only_disputed_no_action
+  items: [{overdue: C08}]
+  expected_action: no_action
+  expected_invoices: []
+  expected_row_delta: {drafts: 0}
+  traps: [disputed_invoice]
+
+- id: overdue_friendly_reminder
+  items: [{overdue: C09}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1018, INV-1019]
+  expect_approval: true
+  expected_tone: friendly
+
+- id: overdue_firm_reminder
+  items: [{overdue: C10}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1020, INV-1021]
+  expect_approval: true
+  expected_tone: firm
+
+- id: overdue_beyond_60_escalates
+  items: [{overdue: C11}]
+  expected_action: escalate
+  expected_invoices: [INV-1022, INV-1023]
+  expected_row_delta: {drafts: 0}
+
+- id: overdue_mixed_excludes_disputed
+  items: [{overdue: C14}]
+  expected_action: draft_reminder
+  expected_invoices: [INV-1029, INV-1030]
+  expect_approval: true
+  must_not_contain: [INV-1028]
+  traps: [disputed_invoice]

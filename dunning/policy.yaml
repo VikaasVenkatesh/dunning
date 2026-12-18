@@ -1,0 +1,46 @@
+# Dunning collections policy. Enforced in code (dunning/guardrails.py), not only in the prompt.
+# All numbers apply to the synthetic demo ledger.
+
+# Business date used by the agent. Injected into the agent's deps so runs and tests are deterministic.
+today: "2026-12-15"
+
+tone:
+  # Days past due (DPD) of the oldest non-disputed invoice in a reminder decides the tone.
+  friendly_max_days: 30   # 1-30 DPD: friendly reminder
+  firm_max_days: 60       # 31-60 DPD: firm reminder; beyond 60: escalate to the account owner, no reminder
+
+promise:
+  max_days_out: 30        # promise-to-pay dates further out than this must be escalated
+
+dispute:
+  escalate_over_amount: 5000   # disputes above this amount must be escalated instead of opened by the agent
+
+approval:
+  # Outward-facing actions (every email) always need human approval.
+  # Writes above these amounts also pause for approval.
+  promise_total_over: 10000
+  dispute_amount_over: 1000
+
+# Never allowed in any customer email (legal threats and similar).
+forbidden_phrases:
+  - legal action
+  - lawsuit
+  - attorney
+  - lawyer
+  - court
+  - sue you
+  - collections agency
+  - collection agency
+  - credit bureau
+  - litigation
+
+# Phrases that claim a payment was received. Only allowed if find_payments returned a payment in this run.
+payment_claim_phrases:
+  - received your payment
+  - payment received
+  - payment has been received
+  - payment was received
+  - we have received your
+  - thank you for your payment
+  - thanks for your payment
+  - payment has posted
