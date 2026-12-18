@@ -106,3 +106,24 @@ async def test_model_crash_marks_item_failed(conn: sqlite3.Connection, policy: P
     assert await runner.run_work_item(conn, "WI-E01", FunctionModel(boom), policy) == "failed"
     wi = db.row(conn, "SELECT status, error FROM work_items WHERE id = 'WI-E01'")
     assert wi is not None and "provider down" in wi["error"]
+
+
+async def test_parallel_tool_calls_share_the_connection_safely(conn: sqlite3.Connection, policy: Policy) -> None:
+    """Real models issue several tool calls in one response. They must not race on the SQLite connection."""
+
+    def fn(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        if sum(isinstance(m, ModelResponse) for m in messages) == 0:
+            return ModelResponse(parts=[
+                ToolCallPart("get_customer", {"customer_id": "C02"}),
+                ToolCallPart("get_invoice", {"number": "INV-1004"}),
+                ToolCallPart("find_payments", {"reference": "9930"}),
+                ToolCallPart("find_payments", {"amount": 8400.0, "customer_id": "C02"}),
+                ToolCallPart("list_overdue", {"customer_id": "C02"}),
+            ])
+        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {
+            "action": "no_action", "invoice_numbers": [], "rationale": "test", "evidence": [], "confidence": 0.5})])
+
+    for _ in range(5):  # races are intermittent; repeat
+        conn.execute("UPDATE work_items SET status = 'queued', messages_json = NULL, state_json = NULL "
+                     "WHERE id = 'WI-E02'")
+        assert await runner.run_work_item(conn, "WI-E02", FunctionModel(fn), policy) == "completed"

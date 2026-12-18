@@ -247,7 +247,7 @@ def validate_decision(
 
 # ----------------------------------------------------------------------------------------- read tools
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def get_customer(ctx: RunContext[Deps], customer_id: str) -> dict[str, Any]:
     """Look up a customer: name, contact email on file, payment terms, credit limit, and account owner.
 
@@ -264,7 +264,7 @@ def get_customer(ctx: RunContext[Deps], customer_id: str) -> dict[str, Any]:
     return dict(box["result"])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def list_overdue(ctx: RunContext[Deps], customer_id: str) -> list[dict[str, Any]]:
     """List a customer's invoices that are past due and still have an open balance, oldest first.
 
@@ -286,7 +286,7 @@ def list_overdue(ctx: RunContext[Deps], customer_id: str) -> list[dict[str, Any]
     return result
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def get_invoice(ctx: RunContext[Deps], number: str) -> dict[str, Any]:
     """Get one invoice with its balance, days past due, status, and any payments applied to it.
 
@@ -309,7 +309,7 @@ def get_invoice(ctx: RunContext[Deps], number: str) -> dict[str, Any]:
     return dict(box["result"])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def find_payments(
     ctx: RunContext[Deps],
     reference: str | None = None,
@@ -370,7 +370,7 @@ def _proposal_guard(ctx: RunContext[Deps], evidence: list[EvidenceRef], confiden
     _guard(ctx, [GuardrailResult("evidence_is_real", not problems, "; ".join(problems) or "ok")])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def draft_email(
     ctx: RunContext[Deps],
     to: str,
@@ -437,7 +437,7 @@ def draft_email(
     return dict(box["result"])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def record_promise_to_pay(
     ctx: RunContext[Deps],
     invoice_numbers: list[str],
@@ -493,7 +493,7 @@ def record_promise_to_pay(
     return dict(box["result"])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def open_dispute(
     ctx: RunContext[Deps],
     invoice_number: str,
@@ -552,7 +552,7 @@ def open_dispute(
     return dict(box["result"])
 
 
-@dunning_agent.tool
+@dunning_agent.tool(sequential=True)
 def escalate_to_human(ctx: RunContext[Deps], reason: str, invoice_numbers: list[str] | None = None) -> dict[str, Any]:
     """Hand this item to a human (the customer's account owner, or the AR lead if the sender is unknown).
 
