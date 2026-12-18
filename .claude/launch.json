@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "/Users/vikaasvenkatesh/Desktop/dunning/.venv/bin/uvicorn",
+      "runtimeArgs": [
+        "dunning.api:app",
+        "--port",
+        "8000",
+        "--app-dir",
+        "/Users/vikaasvenkatesh/Desktop/dunning"
+      ],
+      "port": 8000,
+      "cwd": "/Users/vikaasvenkatesh/Desktop/dunning",
+      "env": {
+        "DUNNING_DB": "/Users/vikaasvenkatesh/Desktop/dunning/data/dunning.db",
+        "DUNNING_MODEL": "fake"
+      }
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/vikaasvenkatesh/Desktop/dunning/web",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    }
+  ]
+}

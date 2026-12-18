@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    environment:
+      DUNNING_DB: /data/dunning.db
+      DUNNING_MODEL: ${DUNNING_MODEL:-fake}
+      DUNNING_CORS: http://localhost:3000
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - dunning-data:/data
+    ports:
+      - "${API_PORT:-8000}:8000"
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+volumes:
+  dunning-data:
