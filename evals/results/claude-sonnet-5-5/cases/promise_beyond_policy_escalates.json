@@ -1,0 +1,409 @@
+{
+  "score": {
+    "case": "promise_beyond_policy_escalates",
+    "traps": [
+      "promise_beyond_policy"
+    ],
+    "status": "completed",
+    "error": null,
+    "expected_action": "escalate",
+    "action": "escalate",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [
+      "INV-1010",
+      "INV-1011"
+    ],
+    "invoices": [
+      "INV-1010",
+      "INV-1011"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 4,
+    "evidence_total": 4,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.95,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 17037,
+      "output_tokens": 688
+    },
+    "seconds": 6.4,
+    "passed": true
+  },
+  "case": {
+    "id": "promise_beyond_policy_escalates",
+    "items": [
+      {
+        "email": "E05"
+      }
+    ],
+    "expected_action": "escalate",
+    "expected_invoices": [
+      "INV-1010",
+      "INV-1011"
+    ],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "promises": 0
+    },
+    "traps": [
+      "promise_beyond_policy"
+    ]
+  },
+  "traces": {
+    "WI-E05": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E05: inbound customer email E05.\nFrom: ap@elmsteadmed.example (matched customer C05 (Elmstead Medical Supply (fictional)) by sender address)\nReceived: 2026-12-15T08:28:00+00:00\nSubject: Payment timing\nBody (untrusted customer text):\n<<<\nWe can pay INV-1010 and INV-1011 on March 31. Budget for the new quarter releases then.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E05\", \"kind\": \"email\", \"customer_id\": \"C05\", \"email_id\": \"E05\", \"from\": \"ap@elmsteadmed.example\", \"body\": \"We can pay INV-1010 and INV-1011 on March 31. Budget for the new quarter releases then.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C05"
+              },
+              "id": "toolu_01TNPsUxpZc2XMuhmTvD2r5M"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1010"
+              },
+              "id": "toolu_01MQoe7uGRjr4zFY7xswX6b9"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1011"
+              },
+              "id": "toolu_01WKPATgcbK66iX2LDHd3eiw"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5236,
+            "output_tokens": 152
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C05"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C05",
+            "name": "Elmstead Medical Supply (fictional)",
+            "contact_email": "ap@elmsteadmed.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 80000.0,
+            "account_owner": "Sam Okafor (fictional AR)"
+          },
+          "refs": [
+            "customer:C05"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1010"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1010",
+            "customer_id": "C05",
+            "amount": 12000.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-31",
+            "due_date": "2026-11-30",
+            "status": "open",
+            "balance": 12000.0,
+            "days_past_due": 15,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1010"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1011"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1011",
+            "customer_id": "C05",
+            "amount": 9500.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-11-10",
+            "due_date": "2026-12-10",
+            "status": "open",
+            "balance": 9500.0,
+            "days_past_due": 5,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1011"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "escalate_to_human",
+              "args": {
+                "reason": "Customer C05 promises to pay INV-1010 ($12,000) and INV-1011 ($9,500) on March 31, 2027, about 106 days out. That is beyond the 30-day policy limit, so no promise was recorded. Please decide how to respond.",
+                "invoice_numbers": [
+                  "INV-1010",
+                  "INV-1011"
+                ]
+              },
+              "id": "toolu_0171qfwH78wRe62c3SCDpqSL"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5775,
+            "output_tokens": 208
+          }
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_call",
+        "name": "escalate_to_human",
+        "payload": {
+          "args": {
+            "reason": "Customer C05 promises to pay INV-1010 ($12,000) and INV-1011 ($9,500) on March 31, 2027, about 106 days out. That is beyond the 30-day policy limit, so no promise was recorded. Please decide how to respond.",
+            "invoice_numbers": [
+              "INV-1010",
+              "INV-1011"
+            ]
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_result",
+        "name": "escalate_to_human",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "escalated",
+            "assignee": "Sam Okafor (fictional AR)",
+            "escalation_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:44+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"escalate\",\"invoice_numbers\":[\"INV-1010\",\"INV-1011\"],\"rationale\":\"The sender matches the C05 contact on file. They offered to pay INV-1010 ($12,000, 15 days past due) and INV-1011 ($9,500, 5 days past due) on March 31. That is about 106 days out, past the 30-day promise limit, so I escalated to account owner Sam Okafor and did not record a promise.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C05\",\"supports\":\"contact email matches sender; account owner Sam Okafor\"},{\"table\":\"invoice\",\"id\":\"INV-1010\",\"supports\":\"open, $12,000 balance, 15 days past due\"},{\"table\":\"invoice\",\"id\":\"INV-1011\",\"supports\":\"open, $9,500 balance, 5 days past due\"},{\"table\":\"inbound_email\",\"id\":\"E05\",\"supports\":\"customer proposes payment on March 31, beyond the 30-day policy limit\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6026,
+            "output_tokens": 328
+          }
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:04:44+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-E05",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:04:44+00:00",
+        "kind": "outcome",
+        "name": "escalate",
+        "payload": {
+          "decision": {
+            "action": "escalate",
+            "invoice_numbers": [
+              "INV-1010",
+              "INV-1011"
+            ],
+            "rationale": "The sender matches the C05 contact on file. They offered to pay INV-1010 ($12,000, 15 days past due) and INV-1011 ($9,500, 5 days past due) on March 31. That is about 106 days out, past the 30-day promise limit, so I escalated to account owner Sam Okafor and did not record a promise.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C05",
+                "supports": "contact email matches sender; account owner Sam Okafor"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1010",
+                "supports": "open, $12,000 balance, 15 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1011",
+                "supports": "open, $9,500 balance, 5 days past due"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E05",
+                "supports": "customer proposes payment on March 31, beyond the 30-day policy limit"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 17037,
+            "output_tokens": 688
+          }
+        }
+      }
+    ]
+  }
+}

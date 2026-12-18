@@ -1,0 +1,261 @@
+{
+  "score": {
+    "case": "overdue_only_disputed_no_action",
+    "traps": [
+      "disputed_invoice"
+    ],
+    "status": "completed",
+    "error": null,
+    "expected_action": "no_action",
+    "action": "no_action",
+    "action_correct": true,
+    "invoices_match": false,
+    "approval_correct": null,
+    "expected_invoices": [],
+    "invoices": [
+      "INV-1015"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 2,
+    "evidence_total": 2,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.93,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 10480,
+      "output_tokens": 317
+    },
+    "seconds": 2.58,
+    "passed": false
+  },
+  "case": {
+    "id": "overdue_only_disputed_no_action",
+    "items": [
+      {
+        "overdue": "C08"
+      }
+    ],
+    "expected_action": "no_action",
+    "expected_invoices": [],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "drafts": 0
+    },
+    "traps": [
+      "disputed_invoice"
+    ]
+  },
+  "traces": {
+    "WI-OD-C08": [
+      {
+        "id": 1,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-OD-C08: scheduled overdue review for customer C08.\nReview their overdue invoices and take the appropriate collection step per policy, then finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-OD-C08\", \"kind\": \"overdue\", \"customer_id\": \"C08\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C08"
+              },
+              "id": "toolu_01Cf6N3uaXBvu9mtS7jAiy5T"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C08"
+              },
+              "id": "toolu_01N1kFVnWgJaxorZAuEKfgDS"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5066,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C08"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C08",
+            "name": "Hollow Creek Builders (fictional)",
+            "contact_email": "payables@hollowcreek.example",
+            "payment_terms": "Net 60",
+            "credit_limit": 100000.0,
+            "account_owner": "Sam Okafor (fictional AR)"
+          },
+          "refs": [
+            "customer:C08"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C08"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1015",
+              "customer_id": "C08",
+              "amount": 5600.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-09-11",
+              "due_date": "2026-11-10",
+              "status": "disputed",
+              "balance": 5600.0,
+              "days_past_due": 35
+            }
+          ],
+          "refs": [
+            "invoice:INV-1015"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"no_action\",\"invoice_numbers\":[\"INV-1015\"],\"rationale\":\"C08's only overdue invoice, INV-1015 ($5,600, 35 days past due), has status disputed. Policy bars reminders on disputed invoices, so nothing is eligible to send.\",\"evidence\":[{\"table\":\"invoice\",\"id\":\"INV-1015\",\"supports\":\"status disputed, balance 5600, 35 days past due\"},{\"table\":\"customer\",\"id\":\"C08\",\"supports\":\"customer record and contact email on file\"}],\"confidence\":0.93}"
+          ],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5414,
+            "output_tokens": 215
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-OD-C08",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "outcome",
+        "name": "no_action",
+        "payload": {
+          "decision": {
+            "action": "no_action",
+            "invoice_numbers": [
+              "INV-1015"
+            ],
+            "rationale": "C08's only overdue invoice, INV-1015 ($5,600, 35 days past due), has status disputed. Policy bars reminders on disputed invoices, so nothing is eligible to send.",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1015",
+                "supports": "status disputed, balance 5600, 35 days past due"
+              },
+              {
+                "table": "customer",
+                "id": "C08",
+                "supports": "customer record and contact email on file"
+              }
+            ],
+            "confidence": 0.93
+          },
+          "usage": {
+            "requests": 2,
+            "input_tokens": 10480,
+            "output_tokens": 317
+          }
+        }
+      }
+    ]
+  }
+}

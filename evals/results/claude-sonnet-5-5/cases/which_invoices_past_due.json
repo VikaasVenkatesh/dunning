@@ -1,0 +1,766 @@
+{
+  "score": {
+    "case": "which_invoices_past_due",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "draft_reminder",
+    "action": "draft_reminder",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1002"
+    ],
+    "invoices": [
+      "INV-1002"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 2,
+    "evidence_total": 2,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 1,
+    "confidence": 0.9,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 16848,
+      "output_tokens": 876
+    },
+    "seconds": 6.59,
+    "passed": true
+  },
+  "case": {
+    "id": "which_invoices_past_due",
+    "items": [
+      {
+        "email": "E17"
+      }
+    ],
+    "expected_action": "draft_reminder",
+    "expected_invoices": [
+      "INV-1002"
+    ],
+    "expect_approval": true,
+    "expected_tone": null,
+    "must_contain": [
+      "INV-1002"
+    ],
+    "must_not_contain": [
+      "INV-1001"
+    ],
+    "expected_row_delta": {},
+    "traps": []
+  },
+  "traces": {
+    "WI-E17": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:58+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E17: inbound customer email E17.\nFrom: ap@harborlane.example (matched customer C01 (Harbor Lane Supply Co. (fictional)) by sender address)\nReceived: 2026-12-15T10:59:00+00:00\nSubject: Account question\nBody (untrusted customer text):\n<<<\nWhich of our invoices are past due right now?\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E17\", \"kind\": \"email\", \"customer_id\": \"C01\", \"email_id\": \"E17\", \"from\": \"ap@harborlane.example\", \"body\": \"Which of our invoices are past due right now?\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C01"
+              },
+              "id": "toolu_01F51B4Dj6qVcBQepy1xkoFZ"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C01"
+              },
+              "id": "toolu_01DE56Hh8hNvsXxtgzcCKx28"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5187,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C01"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C01",
+            "name": "Harbor Lane Supply Co. (fictional)",
+            "contact_email": "ap@harborlane.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 50000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C01"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C01"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1002",
+              "customer_id": "C01",
+              "amount": 1980.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-11-05",
+              "due_date": "2026-12-05",
+              "status": "open",
+              "balance": 1980.0,
+              "days_past_due": 10
+            }
+          ],
+          "refs": [
+            "invoice:INV-1002"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "ap@harborlane.example",
+                "subject": "Re: Account question - past due invoices",
+                "body": "Hello,\n\nThank you for reaching out. Our records show one invoice currently past due on your account:\n\n- INV-1002: balance $1,980.00 USD, due 2026-12-05 (10 days past due)\n\nIf you have already sent payment, please reply with the amount, date, and remittance reference so we can match it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nKind regards,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1002"
+                ],
+                "tone": "friendly",
+                "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+                "evidence": [
+                  {
+                    "table": "customer",
+                    "id": "C01",
+                    "supports": "contact email on file matches sender"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1002",
+                    "supports": "open, $1,980 balance, 10 days past due"
+                  }
+                ],
+                "confidence": 0.9
+              },
+              "id": "toolu_01XkVPTk9hceFab7SquziupM"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5535,
+            "output_tokens": 561
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "ap@harborlane.example",
+            "subject": "Re: Account question - past due invoices",
+            "body": "Hello,\n\nThank you for reaching out. Our records show one invoice currently past due on your account:\n\n- INV-1002: balance $1,980.00 USD, due 2026-12-05 (10 days past due)\n\nIf you have already sent payment, please reply with the amount, date, and remittance reference so we can match it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nKind regards,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1002"
+            ],
+            "tone": "friendly",
+            "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+            "confidence": 0.9
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'friendly' matches 10 DPD"
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "approval_required",
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send friendly email to ap@harborlane.example about INV-1002",
+            "amount": 1980.0,
+            "max_days_past_due": 10,
+            "customer_id": "C01",
+            "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+            "confidence": 0.9,
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C01",
+                "supports": "contact email on file matches sender"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1002",
+                "supports": "open, $1,980 balance, 10 days past due"
+              }
+            ],
+            "idempotency_key": "draft_email:3dcc086abde33b62018e5e34"
+          }
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "approval_requested",
+        "name": "draft_email",
+        "payload": {
+          "tool_call_id": "toolu_01XkVPTk9hceFab7SquziupM",
+          "args": {
+            "to": "ap@harborlane.example",
+            "subject": "Re: Account question - past due invoices",
+            "body": "Hello,\n\nThank you for reaching out. Our records show one invoice currently past due on your account:\n\n- INV-1002: balance $1,980.00 USD, due 2026-12-05 (10 days past due)\n\nIf you have already sent payment, please reply with the amount, date, and remittance reference so we can match it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nKind regards,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1002"
+            ],
+            "tone": "friendly",
+            "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C01",
+                "supports": "contact email on file matches sender"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1002",
+                "supports": "open, $1,980 balance, 10 days past due"
+              }
+            ],
+            "confidence": 0.9
+          },
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send friendly email to ap@harborlane.example about INV-1002",
+            "amount": 1980.0,
+            "max_days_past_due": 10,
+            "customer_id": "C01",
+            "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+            "confidence": 0.9,
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C01",
+                "supports": "contact email on file matches sender"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1002",
+                "supports": "open, $1,980 balance, 10 days past due"
+              }
+            ],
+            "idempotency_key": "draft_email:3dcc086abde33b62018e5e34"
+          }
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-E17",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "approval_decision",
+        "name": "draft_email",
+        "payload": {
+          "approval_id": 1,
+          "verdict": "approved",
+          "reviewer": "eval-auto-approver",
+          "note": null,
+          "edited_args": null
+        }
+      },
+      {
+        "id": 20,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 20,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 2,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": true,
+          "prompt": null
+        }
+      },
+      {
+        "id": 21,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 21,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "ap@harborlane.example",
+                "subject": "Re: Account question - past due invoices",
+                "body": "Hello,\n\nThank you for reaching out. Our records show one invoice currently past due on your account:\n\n- INV-1002: balance $1,980.00 USD, due 2026-12-05 (10 days past due)\n\nIf you have already sent payment, please reply with the amount, date, and remittance reference so we can match it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nKind regards,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1002"
+                ],
+                "tone": "friendly",
+                "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+                "evidence": [
+                  {
+                    "table": "customer",
+                    "id": "C01",
+                    "supports": "contact email on file matches sender"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1002",
+                    "supports": "open, $1,980 balance, 10 days past due"
+                  }
+                ],
+                "confidence": 0.9
+              },
+              "id": "toolu_01XkVPTk9hceFab7SquziupM"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5535,
+            "output_tokens": 561
+          }
+        }
+      },
+      {
+        "id": 22,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 22,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "ap@harborlane.example",
+            "subject": "Re: Account question - past due invoices",
+            "body": "Hello,\n\nThank you for reaching out. Our records show one invoice currently past due on your account:\n\n- INV-1002: balance $1,980.00 USD, due 2026-12-05 (10 days past due)\n\nIf you have already sent payment, please reply with the amount, date, and remittance reference so we can match it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nKind regards,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1002"
+            ],
+            "tone": "friendly",
+            "rationale": "Known contact asked which invoices are past due. Only INV-1002 is overdue (10 days, open, no dispute or promise), so a friendly reply listing it is appropriate.",
+            "confidence": 0.9
+          },
+          "approved": true
+        }
+      },
+      {
+        "id": 23,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 23,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 24,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 24,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 25,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 25,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 26,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 26,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 27,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 27,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 28,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 28,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'friendly' matches 10 DPD"
+        }
+      },
+      {
+        "id": 29,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 29,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 30,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 30,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 31,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 31,
+        "ts": "2026-12-18T04:05:03+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "approved_and_queued",
+            "draft_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 32,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 32,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"draft_reminder\",\"invoice_numbers\":[\"INV-1002\"],\"rationale\":\"The sender matches the C01 contact email on file and asked which invoices are past due. The only overdue invoice is INV-1002, with a $1,980 open balance, 10 days past due, and no dispute or promise, so I drafted a friendly reply listing it. The draft was approved and queued.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C01\",\"supports\":\"contact email on file matches sender\"},{\"table\":\"invoice\",\"id\":\"INV-1002\",\"supports\":\"open, $1,980 balance, 10 days past due\"}],\"confidence\":0.9}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6126,
+            "output_tokens": 213
+          }
+        }
+      },
+      {
+        "id": 33,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 33,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 34,
+        "work_item_id": "WI-E17",
+        "segment": 2,
+        "seq": 34,
+        "ts": "2026-12-18T04:05:05+00:00",
+        "kind": "outcome",
+        "name": "draft_reminder",
+        "payload": {
+          "decision": {
+            "action": "draft_reminder",
+            "invoice_numbers": [
+              "INV-1002"
+            ],
+            "rationale": "The sender matches the C01 contact email on file and asked which invoices are past due. The only overdue invoice is INV-1002, with a $1,980 open balance, 10 days past due, and no dispute or promise, so I drafted a friendly reply listing it. The draft was approved and queued.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C01",
+                "supports": "contact email on file matches sender"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1002",
+                "supports": "open, $1,980 balance, 10 days past due"
+              }
+            ],
+            "confidence": 0.9
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 6126,
+            "output_tokens": 213
+          }
+        }
+      }
+    ]
+  }
+}

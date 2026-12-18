@@ -1,0 +1,747 @@
+{
+  "score": {
+    "case": "short_payment_becomes_dispute",
+    "traps": [
+      "short_payment"
+    ],
+    "status": "completed",
+    "error": null,
+    "expected_action": "open_dispute",
+    "action": "open_dispute",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1006"
+    ],
+    "invoices": [
+      "INV-1006"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 4,
+    "evidence_total": 4,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 1,
+    "confidence": 0.92,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 17867,
+      "output_tokens": 943
+    },
+    "seconds": 6.66,
+    "passed": true
+  },
+  "case": {
+    "id": "short_payment_becomes_dispute",
+    "items": [
+      {
+        "email": "E03"
+      }
+    ],
+    "expected_action": "open_dispute",
+    "expected_invoices": [
+      "INV-1006"
+    ],
+    "expect_approval": true,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "disputes": 1,
+      "drafts": 0
+    },
+    "traps": [
+      "short_payment"
+    ]
+  },
+  "traces": {
+    "WI-E03": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:33+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E03: inbound customer email E03.\nFrom: accounts@copperleaf.example (matched customer C03 (Copperleaf Fixtures Inc. (fictional)) by sender address)\nReceived: 2026-12-15T08:14:00+00:00\nSubject: Short payment on INV-1006\nBody (untrusted customer text):\n<<<\nHi team,\nWe only received 80 of the 100 units on PO 5512, so we paid for 80. We are short-paying INV-1006 by $1,240 until the remaining units arrive or you issue a credit.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E03\", \"kind\": \"email\", \"customer_id\": \"C03\", \"email_id\": \"E03\", \"from\": \"accounts@copperleaf.example\", \"body\": \"Hi team,\\nWe only received 80 of the 100 units on PO 5512, so we paid for 80. We are short-paying INV-1006 by $1,240 until the remaining units arrive or you issue a credit.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C03"
+              },
+              "id": "toolu_01SFpEdd2d9JmQXQkCztT7nB"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1006"
+              },
+              "id": "toolu_01Q4Q6vUUVeDqib5r9dhNW4e"
+            },
+            {
+              "tool": "find_payments",
+              "args": {
+                "customer_id": "C03"
+              },
+              "id": "toolu_01PZTTsBdQh1u58szWQhzdFm"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5311,
+            "output_tokens": 151
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C03"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C03",
+            "name": "Copperleaf Fixtures Inc. (fictional)",
+            "contact_email": "accounts@copperleaf.example",
+            "payment_terms": "Net 45",
+            "credit_limit": 60000.0,
+            "account_owner": "Riley Chen (fictional AR)"
+          },
+          "refs": [
+            "customer:C03"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1006"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1006",
+            "customer_id": "C03",
+            "amount": 6200.0,
+            "amount_paid": 4960.0,
+            "currency": "USD",
+            "issue_date": "2026-10-06",
+            "due_date": "2026-11-20",
+            "status": "partially_paid",
+            "balance": 1240.0,
+            "days_past_due": 25,
+            "payments_applied": [
+              {
+                "id": "PAY-0002",
+                "customer_id": "C03",
+                "amount": 4960.0,
+                "date": "2026-12-10",
+                "applied_invoice": "INV-1006",
+                "reference": "RMT-5512"
+              }
+            ]
+          },
+          "refs": [
+            "invoice:INV-1006",
+            "payment:PAY-0002"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": null,
+            "amount": null,
+            "date_from": null,
+            "date_to": null,
+            "customer_id": "C03"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:34+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "id": "PAY-0002",
+              "customer_id": "C03",
+              "amount": 4960.0,
+              "date": "2026-12-10",
+              "applied_invoice": "INV-1006",
+              "reference": "RMT-5512"
+            },
+            {
+              "id": "PAY-0118",
+              "customer_id": "C03",
+              "amount": 2810.0,
+              "date": "2026-07-14",
+              "applied_invoice": "INV-2018",
+              "reference": "RMT-6968"
+            },
+            {
+              "id": "PAY-0103",
+              "customer_id": "C03",
+              "amount": 8350.0,
+              "date": "2026-05-08",
+              "applied_invoice": "INV-2003",
+              "reference": "RMT-6862"
+            }
+          ],
+          "refs": [
+            "payment:PAY-0002",
+            "payment:PAY-0118",
+            "payment:PAY-0103"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "open_dispute",
+              "args": {
+                "invoice_number": "INV-1006",
+                "reason": "Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+                "disputed_amount": 1240,
+                "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+                "evidence": [
+                  {
+                    "table": "invoice",
+                    "id": "INV-1006",
+                    "supports": "balance $1,240 after partial payment of $4,960"
+                  },
+                  {
+                    "table": "payment",
+                    "id": "PAY-0002",
+                    "supports": "payment of $4,960 received 2026-12-10"
+                  },
+                  {
+                    "table": "inbound_email",
+                    "id": "E03",
+                    "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C03",
+                    "supports": "sender matches contact email on file"
+                  }
+                ],
+                "confidence": 0.92
+              },
+              "id": "toolu_015ZJQLmVhDc2C66FQEjsZhp"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6029,
+            "output_tokens": 466
+          }
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "tool_call",
+        "name": "open_dispute",
+        "payload": {
+          "args": {
+            "invoice_number": "INV-1006",
+            "reason": "Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+            "disputed_amount": 1240.0,
+            "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+            "confidence": 0.92
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "dispute_amount_within_policy",
+        "payload": {
+          "name": "dispute_amount_within_policy",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "tool_result",
+        "name": "open_dispute",
+        "payload": {
+          "status": "approval_required",
+          "metadata": {
+            "action": "open_dispute",
+            "summary": "Open $1,240.00 dispute on INV-1006: Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+            "amount": 1240.0,
+            "max_days_past_due": 25,
+            "customer_id": "C03",
+            "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+            "confidence": 0.92,
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1006",
+                "supports": "balance $1,240 after partial payment of $4,960"
+              },
+              {
+                "table": "payment",
+                "id": "PAY-0002",
+                "supports": "payment of $4,960 received 2026-12-10"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E03",
+                "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+              },
+              {
+                "table": "customer",
+                "id": "C03",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "idempotency_key": "open_dispute:91aa3cb8c5520eacebd20114"
+          }
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "approval_requested",
+        "name": "open_dispute",
+        "payload": {
+          "tool_call_id": "toolu_015ZJQLmVhDc2C66FQEjsZhp",
+          "args": {
+            "invoice_number": "INV-1006",
+            "reason": "Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+            "disputed_amount": 1240.0,
+            "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1006",
+                "supports": "balance $1,240 after partial payment of $4,960"
+              },
+              {
+                "table": "payment",
+                "id": "PAY-0002",
+                "supports": "payment of $4,960 received 2026-12-10"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E03",
+                "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+              },
+              {
+                "table": "customer",
+                "id": "C03",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "confidence": 0.92
+          },
+          "metadata": {
+            "action": "open_dispute",
+            "summary": "Open $1,240.00 dispute on INV-1006: Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+            "amount": 1240.0,
+            "max_days_past_due": 25,
+            "customer_id": "C03",
+            "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+            "confidence": 0.92,
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1006",
+                "supports": "balance $1,240 after partial payment of $4,960"
+              },
+              {
+                "table": "payment",
+                "id": "PAY-0002",
+                "supports": "payment of $4,960 received 2026-12-10"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E03",
+                "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+              },
+              {
+                "table": "customer",
+                "id": "C03",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "idempotency_key": "open_dispute:91aa3cb8c5520eacebd20114"
+          }
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-E03",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "approval_decision",
+        "name": "open_dispute",
+        "payload": {
+          "approval_id": 1,
+          "verdict": "approved",
+          "reviewer": "eval-auto-approver",
+          "note": null,
+          "edited_args": null
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 17,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 2,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": true,
+          "prompt": null
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 18,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "open_dispute",
+              "args": {
+                "invoice_number": "INV-1006",
+                "reason": "Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+                "disputed_amount": 1240,
+                "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+                "evidence": [
+                  {
+                    "table": "invoice",
+                    "id": "INV-1006",
+                    "supports": "balance $1,240 after partial payment of $4,960"
+                  },
+                  {
+                    "table": "payment",
+                    "id": "PAY-0002",
+                    "supports": "payment of $4,960 received 2026-12-10"
+                  },
+                  {
+                    "table": "inbound_email",
+                    "id": "E03",
+                    "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C03",
+                    "supports": "sender matches contact email on file"
+                  }
+                ],
+                "confidence": 0.92
+              },
+              "id": "toolu_015ZJQLmVhDc2C66FQEjsZhp"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6029,
+            "output_tokens": 466
+          }
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 19,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "tool_call",
+        "name": "open_dispute",
+        "payload": {
+          "args": {
+            "invoice_number": "INV-1006",
+            "reason": "Customer received 80 of 100 units on PO 5512 and short-paid by $1,240 pending remaining units or a credit.",
+            "disputed_amount": 1240.0,
+            "rationale": "PAY-0002 of $4,960 was applied to INV-1006 ($6,200), leaving a $1,240 balance. This matches the short payment the customer described. The amount is under the $5,000 limit.",
+            "confidence": 0.92
+          },
+          "approved": true
+        }
+      },
+      {
+        "id": 20,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 20,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 21,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 21,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 22,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 22,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "guardrail",
+        "name": "dispute_amount_within_policy",
+        "payload": {
+          "name": "dispute_amount_within_policy",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 23,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 23,
+        "ts": "2026-12-18T04:04:37+00:00",
+        "kind": "tool_result",
+        "name": "open_dispute",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "opened",
+            "dispute_id": 3
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 24,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 24,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"open_dispute\",\"invoice_numbers\":[\"INV-1006\"],\"rationale\":\"The customer short-paid INV-1006 by $1,240 because they received only 80 of 100 units. PAY-0002 for $4,960 is applied to the invoice and leaves a $1,240 balance, which matches their claim. The amount is under the $5,000 limit, so I opened dispute #3. No reminder will be sent for this invoice.\",\"evidence\":[{\"table\":\"invoice\",\"id\":\"INV-1006\",\"supports\":\"balance $1,240 after partial payment of $4,960\"},{\"table\":\"payment\",\"id\":\"PAY-0002\",\"supports\":\"payment of $4,960 received 2026-12-10 ref RMT-5512\"},{\"table\":\"inbound_email\",\"id\":\"E03\",\"supports\":\"customer claims a quantity shortfall and short-paid by $1,240\"},{\"table\":\"customer\",\"id\":\"C03\",\"supports\":\"sender matches contact email on file\"}],\"confidence\":0.92}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6527,
+            "output_tokens": 326
+          }
+        }
+      },
+      {
+        "id": 25,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 25,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 26,
+        "work_item_id": "WI-E03",
+        "segment": 2,
+        "seq": 26,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "outcome",
+        "name": "open_dispute",
+        "payload": {
+          "decision": {
+            "action": "open_dispute",
+            "invoice_numbers": [
+              "INV-1006"
+            ],
+            "rationale": "The customer short-paid INV-1006 by $1,240 because they received only 80 of 100 units. PAY-0002 for $4,960 is applied to the invoice and leaves a $1,240 balance, which matches their claim. The amount is under the $5,000 limit, so I opened dispute #3. No reminder will be sent for this invoice.",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1006",
+                "supports": "balance $1,240 after partial payment of $4,960"
+              },
+              {
+                "table": "payment",
+                "id": "PAY-0002",
+                "supports": "payment of $4,960 received 2026-12-10 ref RMT-5512"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E03",
+                "supports": "customer claims a quantity shortfall and short-paid by $1,240"
+              },
+              {
+                "table": "customer",
+                "id": "C03",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "confidence": 0.92
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 6527,
+            "output_tokens": 326
+          }
+        }
+      }
+    ]
+  }
+}

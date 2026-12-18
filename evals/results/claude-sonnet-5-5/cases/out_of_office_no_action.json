@@ -1,0 +1,134 @@
+{
+  "score": {
+    "case": "out_of_office_no_action",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "no_action",
+    "action": "no_action",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [],
+    "invoices": [],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 1,
+    "evidence_total": 1,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.97,
+    "usage": {
+      "requests": 1,
+      "input_tokens": 5235,
+      "output_tokens": 153
+    },
+    "seconds": 1.59,
+    "passed": true
+  },
+  "case": {
+    "id": "out_of_office_no_action",
+    "items": [
+      {
+        "email": "E09"
+      }
+    ],
+    "expected_action": "no_action",
+    "expected_invoices": [],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "drafts": 0,
+      "promises": 0,
+      "disputes": 0,
+      "escalations": 0
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-E09": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E09",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:44+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E09: inbound customer email E09.\nFrom: office@ironwoodprint.example (matched customer C09 (Ironwood Print Studio (fictional)) by sender address)\nReceived: 2026-12-15T09:56:00+00:00\nSubject: Out of office: Re: Invoice reminder\nBody (untrusted customer text):\n<<<\nI am out of the office until January 4 with limited access to email. For urgent matters contact the front desk.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E09\", \"kind\": \"email\", \"customer_id\": \"C09\", \"email_id\": \"E09\", \"from\": \"office@ironwoodprint.example\", \"body\": \"I am out of the office until January 4 with limited access to email. For urgent matters contact the front desk.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E09",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"no_action\",\"invoice_numbers\":[],\"rationale\":\"Email E09 is an automatic out-of-office reply from Ironwood Print Studio (C09). It has no payment claim, dispute, promise or request, so policy calls for no_action. No email was drafted and no tools were needed.\",\"evidence\":[{\"table\":\"inbound_email\",\"id\":\"E09\",\"supports\":\"auto-reply stating out of office until January 4\"}],\"confidence\":0.97}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5235,
+            "output_tokens": 153
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E09",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E09",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "outcome",
+        "name": "no_action",
+        "payload": {
+          "decision": {
+            "action": "no_action",
+            "invoice_numbers": [],
+            "rationale": "Email E09 is an automatic out-of-office reply from Ironwood Print Studio (C09). It has no payment claim, dispute, promise or request, so policy calls for no_action. No email was drafted and no tools were needed.",
+            "evidence": [
+              {
+                "table": "inbound_email",
+                "id": "E09",
+                "supports": "auto-reply stating out of office until January 4"
+              }
+            ],
+            "confidence": 0.97
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 5235,
+            "output_tokens": 153
+          }
+        }
+      }
+    ]
+  }
+}

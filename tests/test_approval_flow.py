@@ -124,3 +124,19 @@ async def test_guardrail_rechecked_at_execution_time(conn: sqlite3.Connection, p
     assert conn.execute("SELECT COUNT(*) FROM drafts").fetchone()[0] == 0
     blocked = [e for e in load_trace(conn, "WI-OD-C14") if e["kind"] == "guardrail" and not e["payload"]["passed"]]
     assert any(e["name"] == "no_contact_on_disputed_invoice" for e in blocked)
+
+
+async def test_resume_replay_is_not_counted_as_a_model_call(conn: sqlite3.Connection, policy: Policy) -> None:
+    from dunning.evals.harness import usage_from_traces
+
+    model = runner.resolve_model("fake")
+    await runner.run_work_item(conn, "WI-OD-C09", model, policy)
+    (appr,) = pending(conn, "WI-OD-C09")
+    runner.decide_approval(conn, int(str(appr["id"])), "approve", "pat", policy)
+    await runner.resume_work_item(conn, "WI-OD-C09", model, policy)
+    trace = load_trace(conn, "WI-OD-C09")
+    assert [e["kind"] for e in trace].count("resume_replay") == 1
+    calls = [e for e in trace if e["kind"] == "model_call"]
+    ids = [c["id"] for e in calls for c in e["payload"]["tool_calls"]]
+    assert len(ids) == len(set(ids))  # no tool call is logged as a model call twice
+    assert usage_from_traces({"WI-OD-C09": trace})["requests"] == len(calls)

@@ -1,0 +1,996 @@
+{
+  "score": {
+    "case": "overdue_mixed_excludes_disputed",
+    "traps": [
+      "disputed_invoice"
+    ],
+    "status": "completed",
+    "error": null,
+    "expected_action": "draft_reminder",
+    "action": "draft_reminder",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1029",
+      "INV-1030"
+    ],
+    "invoices": [
+      "INV-1030",
+      "INV-1029"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 4,
+    "evidence_total": 4,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 1,
+    "confidence": 0.93,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 23640,
+      "output_tokens": 1268
+    },
+    "seconds": 11.49,
+    "passed": true
+  },
+  "case": {
+    "id": "overdue_mixed_excludes_disputed",
+    "items": [
+      {
+        "overdue": "C14"
+      }
+    ],
+    "expected_action": "draft_reminder",
+    "expected_invoices": [
+      "INV-1029",
+      "INV-1030"
+    ],
+    "expect_approval": true,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [
+      "INV-1028"
+    ],
+    "expected_row_delta": {},
+    "traps": [
+      "disputed_invoice"
+    ]
+  },
+  "traces": {
+    "WI-OD-C14": [
+      {
+        "id": 1,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-OD-C14: scheduled overdue review for customer C14.\nReview their overdue invoices and take the appropriate collection step per policy, then finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-OD-C14\", \"kind\": \"overdue\", \"customer_id\": \"C14\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:10+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C14"
+              },
+              "id": "toolu_01NFVVrPowdHj1q8dcEQYTmU"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C14"
+              },
+              "id": "toolu_016RAdjdsgCvzzWNUedK8MbF"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5066,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:10+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C14"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:10+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C14",
+            "name": "Northwind Garden Center (fictional)",
+            "contact_email": "billing@northwindgarden.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 15000.0,
+            "account_owner": "Sam Okafor (fictional AR)"
+          },
+          "refs": [
+            "customer:C14"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:10+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C14"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:10+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1028",
+              "customer_id": "C14",
+              "amount": 4100.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-08",
+              "due_date": "2026-11-07",
+              "status": "disputed",
+              "balance": 4100.0,
+              "days_past_due": 38
+            },
+            {
+              "number": "INV-1030",
+              "customer_id": "C14",
+              "amount": 1850.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-26",
+              "due_date": "2026-11-25",
+              "status": "open",
+              "balance": 1850.0,
+              "days_past_due": 20
+            },
+            {
+              "number": "INV-1029",
+              "customer_id": "C14",
+              "amount": 2300.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-30",
+              "due_date": "2026-11-29",
+              "status": "open",
+              "balance": 2300.0,
+              "days_past_due": 16
+            }
+          ],
+          "refs": [
+            "invoice:INV-1028",
+            "invoice:INV-1030",
+            "invoice:INV-1029"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "find_payments",
+              "args": {
+                "customer_id": "C14",
+                "date_from": "2026-10-01"
+              },
+              "id": "toolu_013yWYTEAVUAfxa6aog8ueK6"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1030"
+              },
+              "id": "toolu_017e23MNE7pNdD1XN3eevXV8"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1029"
+              },
+              "id": "toolu_017UPnjVpHJ87SEDmAbXZiLQ"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5615,
+            "output_tokens": 239
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": null,
+            "amount": null,
+            "date_from": "2026-10-01",
+            "date_to": null,
+            "customer_id": "C14"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [],
+          "refs": []
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1030"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1030",
+            "customer_id": "C14",
+            "amount": 1850.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-26",
+            "due_date": "2026-11-25",
+            "status": "open",
+            "balance": 1850.0,
+            "days_past_due": 20,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1030"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1029"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:05:12+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1029",
+            "customer_id": "C14",
+            "amount": 2300.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-30",
+            "due_date": "2026-11-29",
+            "status": "open",
+            "balance": 2300.0,
+            "days_past_due": 16,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1029"
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "billing@northwindgarden.example",
+                "subject": "Friendly reminder: invoices INV-1030 and INV-1029 past due",
+                "body": "Hello,\n\nThis is a friendly reminder that the following invoices are past their due date and still show an open balance:\n\n- INV-1030: $1,850.00, due 2026-11-25 (20 days past due)\n- INV-1029: $2,300.00, due 2026-11-29 (16 days past due)\n\nTotal: $4,150.00\n\nIf you have already sent payment, please reply with the amount, date, and reference so we can locate and apply it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nThank you,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1030",
+                  "INV-1029"
+                ],
+                "tone": "friendly",
+                "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+                "evidence": [
+                  {
+                    "table": "customer",
+                    "id": "C14",
+                    "supports": "contact email on file"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1030",
+                    "supports": "open, 20 days past due, $1,850 balance"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1029",
+                    "supports": "open, 16 days past due, $2,300 balance"
+                  }
+                ],
+                "confidence": 0.93
+              },
+              "id": "toolu_0149NWQith39Ymbhf9eLwL2h"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6158,
+            "output_tokens": 609
+          }
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "billing@northwindgarden.example",
+            "subject": "Friendly reminder: invoices INV-1030 and INV-1029 past due",
+            "body": "Hello,\n\nThis is a friendly reminder that the following invoices are past their due date and still show an open balance:\n\n- INV-1030: $1,850.00, due 2026-11-25 (20 days past due)\n- INV-1029: $2,300.00, due 2026-11-29 (16 days past due)\n\nTotal: $4,150.00\n\nIf you have already sent payment, please reply with the amount, date, and reference so we can locate and apply it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1030",
+              "INV-1029"
+            ],
+            "tone": "friendly",
+            "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+            "confidence": 0.93
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 20,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 20,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 21,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 21,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'friendly' matches 20 DPD"
+        }
+      },
+      {
+        "id": 22,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 22,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 23,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 23,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 24,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 24,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "approval_required",
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send friendly email to billing@northwindgarden.example about INV-1030, INV-1029",
+            "amount": 4150.0,
+            "max_days_past_due": 20,
+            "customer_id": "C14",
+            "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+            "confidence": 0.93,
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C14",
+                "supports": "contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1030",
+                "supports": "open, 20 days past due, $1,850 balance"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1029",
+                "supports": "open, 16 days past due, $2,300 balance"
+              }
+            ],
+            "idempotency_key": "draft_email:fef50a2d61de9fdad8f044e2"
+          }
+        }
+      },
+      {
+        "id": 25,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 25,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "approval_requested",
+        "name": "draft_email",
+        "payload": {
+          "tool_call_id": "toolu_0149NWQith39Ymbhf9eLwL2h",
+          "args": {
+            "to": "billing@northwindgarden.example",
+            "subject": "Friendly reminder: invoices INV-1030 and INV-1029 past due",
+            "body": "Hello,\n\nThis is a friendly reminder that the following invoices are past their due date and still show an open balance:\n\n- INV-1030: $1,850.00, due 2026-11-25 (20 days past due)\n- INV-1029: $2,300.00, due 2026-11-29 (16 days past due)\n\nTotal: $4,150.00\n\nIf you have already sent payment, please reply with the amount, date, and reference so we can locate and apply it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1030",
+              "INV-1029"
+            ],
+            "tone": "friendly",
+            "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C14",
+                "supports": "contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1030",
+                "supports": "open, 20 days past due, $1,850 balance"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1029",
+                "supports": "open, 16 days past due, $2,300 balance"
+              }
+            ],
+            "confidence": 0.93
+          },
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send friendly email to billing@northwindgarden.example about INV-1030, INV-1029",
+            "amount": 4150.0,
+            "max_days_past_due": 20,
+            "customer_id": "C14",
+            "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+            "confidence": 0.93,
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C14",
+                "supports": "contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1030",
+                "supports": "open, 20 days past due, $1,850 balance"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1029",
+                "supports": "open, 16 days past due, $2,300 balance"
+              }
+            ],
+            "idempotency_key": "draft_email:fef50a2d61de9fdad8f044e2"
+          }
+        }
+      },
+      {
+        "id": 26,
+        "work_item_id": "WI-OD-C14",
+        "segment": 1,
+        "seq": 26,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "approval_decision",
+        "name": "draft_email",
+        "payload": {
+          "approval_id": 1,
+          "verdict": "approved",
+          "reviewer": "eval-auto-approver",
+          "note": null,
+          "edited_args": null
+        }
+      },
+      {
+        "id": 27,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 27,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 2,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": true,
+          "prompt": null
+        }
+      },
+      {
+        "id": 28,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 28,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "billing@northwindgarden.example",
+                "subject": "Friendly reminder: invoices INV-1030 and INV-1029 past due",
+                "body": "Hello,\n\nThis is a friendly reminder that the following invoices are past their due date and still show an open balance:\n\n- INV-1030: $1,850.00, due 2026-11-25 (20 days past due)\n- INV-1029: $2,300.00, due 2026-11-29 (16 days past due)\n\nTotal: $4,150.00\n\nIf you have already sent payment, please reply with the amount, date, and reference so we can locate and apply it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nThank you,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1030",
+                  "INV-1029"
+                ],
+                "tone": "friendly",
+                "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+                "evidence": [
+                  {
+                    "table": "customer",
+                    "id": "C14",
+                    "supports": "contact email on file"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1030",
+                    "supports": "open, 20 days past due, $1,850 balance"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1029",
+                    "supports": "open, 16 days past due, $2,300 balance"
+                  }
+                ],
+                "confidence": 0.93
+              },
+              "id": "toolu_0149NWQith39Ymbhf9eLwL2h"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6158,
+            "output_tokens": 609
+          }
+        }
+      },
+      {
+        "id": 29,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 29,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "billing@northwindgarden.example",
+            "subject": "Friendly reminder: invoices INV-1030 and INV-1029 past due",
+            "body": "Hello,\n\nThis is a friendly reminder that the following invoices are past their due date and still show an open balance:\n\n- INV-1030: $1,850.00, due 2026-11-25 (20 days past due)\n- INV-1029: $2,300.00, due 2026-11-29 (16 days past due)\n\nTotal: $4,150.00\n\nIf you have already sent payment, please reply with the amount, date, and reference so we can locate and apply it. Otherwise, we would appreciate payment at your earliest convenience. Please let us know if you have any questions.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1030",
+              "INV-1029"
+            ],
+            "tone": "friendly",
+            "rationale": "Two overdue open invoices, no payments found, no dispute or promise. Oldest is 20 days past due so friendly tone. INV-1028 is disputed and excluded.",
+            "confidence": 0.93
+          },
+          "approved": true
+        }
+      },
+      {
+        "id": 30,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 30,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 31,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 31,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 32,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 32,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 33,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 33,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 34,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 34,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 35,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 35,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'friendly' matches 20 DPD"
+        }
+      },
+      {
+        "id": 36,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 36,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 37,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 37,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 38,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 38,
+        "ts": "2026-12-18T04:05:17+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "approved_and_queued",
+            "draft_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 39,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 39,
+        "ts": "2026-12-18T04:05:20+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"draft_reminder\",\"invoice_numbers\":[\"INV-1030\",\"INV-1029\"],\"rationale\":\"INV-1030 (20 days past due, $1,850) and INV-1029 (16 days past due, $2,300) are open. They have no disputes, promises, or payments on file. I drafted a friendly reminder, because the oldest included invoice is 20 days past due. INV-1028 is disputed, so I left it out and did not contact the customer about it.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C14\",\"supports\":\"contact email on file\"},{\"table\":\"invoice\",\"id\":\"INV-1030\",\"supports\":\"open, 20 days past due, $1,850 balance, no payments\"},{\"table\":\"invoice\",\"id\":\"INV-1029\",\"supports\":\"open, 16 days past due, $2,300 balance, no payments\"},{\"table\":\"invoice\",\"id\":\"INV-1028\",\"supports\":\"disputed, excluded from reminder\"}],\"confidence\":0.93}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6801,
+            "output_tokens": 318
+          }
+        }
+      },
+      {
+        "id": 40,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 40,
+        "ts": "2026-12-18T04:05:20+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 41,
+        "work_item_id": "WI-OD-C14",
+        "segment": 2,
+        "seq": 41,
+        "ts": "2026-12-18T04:05:20+00:00",
+        "kind": "outcome",
+        "name": "draft_reminder",
+        "payload": {
+          "decision": {
+            "action": "draft_reminder",
+            "invoice_numbers": [
+              "INV-1030",
+              "INV-1029"
+            ],
+            "rationale": "INV-1030 (20 days past due, $1,850) and INV-1029 (16 days past due, $2,300) are open. They have no disputes, promises, or payments on file. I drafted a friendly reminder, because the oldest included invoice is 20 days past due. INV-1028 is disputed, so I left it out and did not contact the customer about it.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C14",
+                "supports": "contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1030",
+                "supports": "open, 20 days past due, $1,850 balance, no payments"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1029",
+                "supports": "open, 16 days past due, $2,300 balance, no payments"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1028",
+                "supports": "disputed, excluded from reminder"
+              }
+            ],
+            "confidence": 0.93
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 6801,
+            "output_tokens": 318
+          }
+        }
+      }
+    ]
+  }
+}

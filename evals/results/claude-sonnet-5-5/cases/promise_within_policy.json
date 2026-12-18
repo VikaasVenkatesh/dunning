@@ -1,0 +1,472 @@
+{
+  "score": {
+    "case": "promise_within_policy",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "record_promise",
+    "action": "record_promise",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1008"
+    ],
+    "invoices": [
+      "INV-1008"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.85,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 17220,
+      "output_tokens": 853
+    },
+    "seconds": 7.22,
+    "passed": true
+  },
+  "case": {
+    "id": "promise_within_policy",
+    "items": [
+      {
+        "email": "E04"
+      }
+    ],
+    "expected_action": "record_promise",
+    "expected_invoices": [
+      "INV-1008"
+    ],
+    "expect_approval": false,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "promises": 1
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-E04": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:33+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E04: inbound customer email E04.\nFrom: billing@driftwoodoffice.example (matched customer C04 (Driftwood Office Goods (fictional)) by sender address)\nReceived: 2026-12-15T08:21:00+00:00\nSubject: INV-1008\nBody (untrusted customer text):\n<<<\nHi there, can we pay INV-1008 on the 30th? Cash flow is tight until then.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E04\", \"kind\": \"email\", \"customer_id\": \"C04\", \"email_id\": \"E04\", \"from\": \"billing@driftwoodoffice.example\", \"body\": \"Hi there, can we pay INV-1008 on the 30th? Cash flow is tight until then.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C04"
+              },
+              "id": "toolu_01ALPTJVCnoKAAfjehp7KCPk"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1008"
+              },
+              "id": "toolu_015Z3pLkeHuWq6Gc9Bb8WQhE"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C04"
+              },
+              "id": "toolu_0177vz8jM7K2CELGksQh9aAX"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5231,
+            "output_tokens": 152
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C04"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C04",
+            "name": "Driftwood Office Goods (fictional)",
+            "contact_email": "billing@driftwoodoffice.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 20000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C04"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1008"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1008",
+            "customer_id": "C04",
+            "amount": 3100.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-11-07",
+            "due_date": "2026-12-07",
+            "status": "open",
+            "balance": 3100.0,
+            "days_past_due": 8,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1008"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C04"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:35+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1008",
+              "customer_id": "C04",
+              "amount": 3100.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-11-07",
+              "due_date": "2026-12-07",
+              "status": "open",
+              "balance": 3100.0,
+              "days_past_due": 8
+            }
+          ],
+          "refs": [
+            "invoice:INV-1008"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "record_promise_to_pay",
+              "args": {
+                "invoice_numbers": [
+                  "INV-1008"
+                ],
+                "promise_date": "2026-12-30",
+                "rationale": "Known contact (billing@ address on file) asked to pay INV-1008 on \"the 30th\"; the next 30th is 2026-12-30, 15 days out, within the 30-day policy limit. Invoice is open, $3,100 balance, 8 days past due, no dispute or prior promise.",
+                "evidence": [
+                  {
+                    "table": "inbound_email",
+                    "id": "E04",
+                    "supports": "customer commits to pay INV-1008 on the 30th"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1008",
+                    "supports": "open balance $3,100, 8 days past due"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C04",
+                    "supports": "sender matches contact email on file"
+                  }
+                ],
+                "confidence": 0.85
+              },
+              "id": "toolu_01B63yXRFXwjrdkmidfGzLWS"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5761,
+            "output_tokens": 429
+          }
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "tool_call",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "args": {
+            "invoice_numbers": [
+              "INV-1008"
+            ],
+            "promise_date": "2026-12-30",
+            "rationale": "Known contact (billing@ address on file) asked to pay INV-1008 on \"the 30th\"; the next 30th is 2026-12-30, 15 days out, within the 30-day policy limit. Invoice is open, $3,100 balance, 8 days past due, no dispute or prior promise.",
+            "confidence": 0.85
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "invoices_have_open_balance",
+        "payload": {
+          "name": "invoices_have_open_balance",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "promise_date_within_policy",
+        "payload": {
+          "name": "promise_date_within_policy",
+          "passed": true,
+          "message": "15 days out"
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "tool_result",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "recorded",
+            "promise_id": 2,
+            "amount": 3100.0
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"record_promise\",\"invoice_numbers\":[\"INV-1008\"],\"rationale\":\"The sender matches the contact email on file for C04. INV-1008 is open with a $3,100 balance and is 8 days past due, with no dispute or earlier promise. The customer asked to pay on \\\"the 30th\\\". I read that as 2026-12-30, which is 15 days out and inside the 30-day limit, so I recorded the promise.\",\"evidence\":[{\"table\":\"inbound_email\",\"id\":\"E04\",\"supports\":\"customer commits to pay INV-1008 on the 30th\"},{\"table\":\"invoice\",\"id\":\"INV-1008\",\"supports\":\"open balance $3,100, 8 days past due, no dispute\"},{\"table\":\"customer\",\"id\":\"C04\",\"supports\":\"sender matches contact email on file\"}],\"confidence\":0.85}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6228,
+            "output_tokens": 272
+          }
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-E04",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "outcome",
+        "name": "record_promise",
+        "payload": {
+          "decision": {
+            "action": "record_promise",
+            "invoice_numbers": [
+              "INV-1008"
+            ],
+            "rationale": "The sender matches the contact email on file for C04. INV-1008 is open with a $3,100 balance and is 8 days past due, with no dispute or earlier promise. The customer asked to pay on \"the 30th\". I read that as 2026-12-30, which is 15 days out and inside the 30-day limit, so I recorded the promise.",
+            "evidence": [
+              {
+                "table": "inbound_email",
+                "id": "E04",
+                "supports": "customer commits to pay INV-1008 on the 30th"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1008",
+                "supports": "open balance $3,100, 8 days past due, no dispute"
+              },
+              {
+                "table": "customer",
+                "id": "C04",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "confidence": 0.85
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 17220,
+            "output_tokens": 853
+          }
+        }
+      }
+    ]
+  }
+}

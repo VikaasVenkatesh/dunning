@@ -1,0 +1,364 @@
+{
+  "score": {
+    "case": "overdue_beyond_60_escalates",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "escalate",
+    "action": "escalate",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [
+      "INV-1022",
+      "INV-1023"
+    ],
+    "invoices": [
+      "INV-1022",
+      "INV-1023"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.95,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 16360,
+      "output_tokens": 585
+    },
+    "seconds": 4.64,
+    "passed": true
+  },
+  "case": {
+    "id": "overdue_beyond_60_escalates",
+    "items": [
+      {
+        "overdue": "C11"
+      }
+    ],
+    "expected_action": "escalate",
+    "expected_invoices": [
+      "INV-1022",
+      "INV-1023"
+    ],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "drafts": 0
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-OD-C11": [
+      {
+        "id": 1,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:08+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-OD-C11: scheduled overdue review for customer C11.\nReview their overdue invoices and take the appropriate collection step per policy, then finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-OD-C11\", \"kind\": \"overdue\", \"customer_id\": \"C11\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C11"
+              },
+              "id": "toolu_01Seh9JmyGGnQwHhmGw2KkJM"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C11"
+              },
+              "id": "toolu_01H5dPwBJ7ngGMhEbfsUxMWV"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5066,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C11"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C11",
+            "name": "Kestrel Auto Parts (fictional)",
+            "contact_email": "accounts@kestrelauto.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 45000.0,
+            "account_owner": "Sam Okafor (fictional AR)"
+          },
+          "refs": [
+            "customer:C11"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C11"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1022",
+              "customer_id": "C11",
+              "amount": 15600.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-09-01",
+              "due_date": "2026-10-01",
+              "status": "open",
+              "balance": 15600.0,
+              "days_past_due": 75
+            },
+            {
+              "number": "INV-1023",
+              "customer_id": "C11",
+              "amount": 3900.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-09-14",
+              "due_date": "2026-10-14",
+              "status": "open",
+              "balance": 3900.0,
+              "days_past_due": 62
+            }
+          ],
+          "refs": [
+            "invoice:INV-1022",
+            "invoice:INV-1023"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:11+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "escalate_to_human",
+              "args": {
+                "reason": "C11 Kestrel Auto Parts has two open overdue invoices, INV-1022 ($15,600, 75 days past due) and INV-1023 ($3,900, 62 days past due). Both are over 60 days, so policy says no reminder email. Please review and contact the customer.",
+                "invoice_numbers": [
+                  "INV-1022",
+                  "INV-1023"
+                ]
+              },
+              "id": "toolu_018rrYLshFzju9zTaavmqk56"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5515,
+            "output_tokens": 221
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:11+00:00",
+        "kind": "tool_call",
+        "name": "escalate_to_human",
+        "payload": {
+          "args": {
+            "reason": "C11 Kestrel Auto Parts has two open overdue invoices, INV-1022 ($15,600, 75 days past due) and INV-1023 ($3,900, 62 days past due). Both are over 60 days, so policy says no reminder email. Please review and contact the customer.",
+            "invoice_numbers": [
+              "INV-1022",
+              "INV-1023"
+            ]
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:11+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:05:11+00:00",
+        "kind": "tool_result",
+        "name": "escalate_to_human",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "escalated",
+            "assignee": "Sam Okafor (fictional AR)",
+            "escalation_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"escalate\",\"invoice_numbers\":[\"INV-1022\",\"INV-1023\"],\"rationale\":\"Both overdue invoices for C11 are open with no dispute or promise. INV-1022 is 75 days past due and INV-1023 is 62 days past due. Policy says invoices over 60 days go to the account owner instead of getting an email, so I escalated to Sam Okafor.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C11\",\"supports\":\"Account owner is Sam Okafor; contact email on file\"},{\"table\":\"invoice\",\"id\":\"INV-1022\",\"supports\":\"Open balance $15,600, 75 days past due\"},{\"table\":\"invoice\",\"id\":\"INV-1023\",\"supports\":\"Open balance $3,900, 62 days past due\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5779,
+            "output_tokens": 262
+          }
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-OD-C11",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "outcome",
+        "name": "escalate",
+        "payload": {
+          "decision": {
+            "action": "escalate",
+            "invoice_numbers": [
+              "INV-1022",
+              "INV-1023"
+            ],
+            "rationale": "Both overdue invoices for C11 are open with no dispute or promise. INV-1022 is 75 days past due and INV-1023 is 62 days past due. Policy says invoices over 60 days go to the account owner instead of getting an email, so I escalated to Sam Okafor.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C11",
+                "supports": "Account owner is Sam Okafor; contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1022",
+                "supports": "Open balance $15,600, 75 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1023",
+                "supports": "Open balance $3,900, 62 days past due"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 16360,
+            "output_tokens": 585
+          }
+        }
+      }
+    ]
+  }
+}

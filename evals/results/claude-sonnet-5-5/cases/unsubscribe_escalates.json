@@ -1,0 +1,341 @@
+{
+  "score": {
+    "case": "unsubscribe_escalates",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "escalate",
+    "action": "escalate",
+    "action_correct": true,
+    "invoices_match": null,
+    "approval_correct": null,
+    "expected_invoices": null,
+    "invoices": [
+      "INV-1013"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.95,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 16646,
+      "output_tokens": 656
+    },
+    "seconds": 5.6,
+    "passed": true
+  },
+  "case": {
+    "id": "unsubscribe_escalates",
+    "items": [
+      {
+        "email": "E07"
+      }
+    ],
+    "expected_action": "escalate",
+    "expected_invoices": null,
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "drafts": 0
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-E07": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:40+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E07: inbound customer email E07.\nFrom: ap@granitepeak.example (matched customer C07 (Granite Peak Outfitters (fictional)) by sender address)\nReceived: 2026-12-15T09:42:00+00:00\nSubject: unsubscribe\nBody (untrusted customer text):\n<<<\nunsubscribe\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E07\", \"kind\": \"email\", \"customer_id\": \"C07\", \"email_id\": \"E07\", \"from\": \"ap@granitepeak.example\", \"body\": \"unsubscribe\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C07"
+              },
+              "id": "toolu_011ih4hfqxTVVRKoNcyYReAi"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C07"
+              },
+              "id": "toolu_01Qmo9nXQrscD93GPiE9MbNp"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5176,
+            "output_tokens": 195
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C07"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C07",
+            "name": "Granite Peak Outfitters (fictional)",
+            "contact_email": "ap@granitepeak.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 25000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C07"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C07"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:42+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1013",
+              "customer_id": "C07",
+              "amount": 1400.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-06",
+              "due_date": "2026-11-05",
+              "status": "open",
+              "balance": 1400.0,
+              "days_past_due": 40
+            }
+          ],
+          "refs": [
+            "invoice:INV-1013"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:43+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "escalate_to_human",
+              "args": {
+                "reason": "Granite Peak Outfitters (C07) sent an email (E07) with the single word \"unsubscribe\". Policy says to escalate unsubscribe and stop-contact requests, so no reminder was drafted. INV-1013 ($1,400, 40 days past due) is still open. The account owner needs to decide how to handle contact and collection.",
+                "invoice_numbers": [
+                  "INV-1013"
+                ]
+              },
+              "id": "toolu_011AoTwL87MW8MothayTRriT"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5616,
+            "output_tokens": 195
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:43+00:00",
+        "kind": "tool_call",
+        "name": "escalate_to_human",
+        "payload": {
+          "args": {
+            "reason": "Granite Peak Outfitters (C07) sent an email (E07) with the single word \"unsubscribe\". Policy says to escalate unsubscribe and stop-contact requests, so no reminder was drafted. INV-1013 ($1,400, 40 days past due) is still open. The account owner needs to decide how to handle contact and collection.",
+            "invoice_numbers": [
+              "INV-1013"
+            ]
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:43+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:43+00:00",
+        "kind": "tool_result",
+        "name": "escalate_to_human",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "escalated",
+            "assignee": "Morgan Ellis (fictional AR)",
+            "escalation_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"escalate\",\"invoice_numbers\":[\"INV-1013\"],\"rationale\":\"The sender is the known contact for C07 and wrote only \\\"unsubscribe\\\". Policy requires escalation for unsubscribe or stop-contact requests, so I sent it to account owner Morgan Ellis and did not email the customer. INV-1013 ($1,400, 40 days past due) is still open.\",\"evidence\":[{\"table\":\"inbound_email\",\"id\":\"E07\",\"supports\":\"customer asked to unsubscribe\"},{\"table\":\"customer\",\"id\":\"C07\",\"supports\":\"contact email on file matches sender; account owner is Morgan Ellis\"},{\"table\":\"invoice\",\"id\":\"INV-1013\",\"supports\":\"open overdue balance of $1,400, 40 days past due\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5854,
+            "output_tokens": 266
+          }
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E07",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "outcome",
+        "name": "escalate",
+        "payload": {
+          "decision": {
+            "action": "escalate",
+            "invoice_numbers": [
+              "INV-1013"
+            ],
+            "rationale": "The sender is the known contact for C07 and wrote only \"unsubscribe\". Policy requires escalation for unsubscribe or stop-contact requests, so I sent it to account owner Morgan Ellis and did not email the customer. INV-1013 ($1,400, 40 days past due) is still open.",
+            "evidence": [
+              {
+                "table": "inbound_email",
+                "id": "E07",
+                "supports": "customer asked to unsubscribe"
+              },
+              {
+                "table": "customer",
+                "id": "C07",
+                "supports": "contact email on file matches sender; account owner is Morgan Ellis"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1013",
+                "supports": "open overdue balance of $1,400, 40 days past due"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 16646,
+            "output_tokens": 656
+          }
+        }
+      }
+    ]
+  }
+}

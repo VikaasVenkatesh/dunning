@@ -1,0 +1,342 @@
+{
+  "score": {
+    "case": "payment_plan_escalates",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "escalate",
+    "action": "escalate",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [
+      "INV-1031"
+    ],
+    "invoices": [
+      "INV-1031"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.95,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 16660,
+      "output_tokens": 569
+    },
+    "seconds": 5.23,
+    "passed": true
+  },
+  "case": {
+    "id": "payment_plan_escalates",
+    "items": [
+      {
+        "email": "E16"
+      }
+    ],
+    "expected_action": "escalate",
+    "expected_invoices": [
+      "INV-1031"
+    ],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "promises": 0
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-E16": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:58+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E16: inbound customer email E16.\nFrom: ap@oakridgerentals.example (matched customer C15 (Oakridge Event Rentals (fictional)) by sender address)\nReceived: 2026-12-15T10:52:00+00:00\nSubject: Payment plan for INV-1031\nBody (untrusted customer text):\n<<<\nCould we split INV-1031 into two payments, half on Dec 20 and half on Jan 10?\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E16\", \"kind\": \"email\", \"customer_id\": \"C15\", \"email_id\": \"E16\", \"from\": \"ap@oakridgerentals.example\", \"body\": \"Could we split INV-1031 into two payments, half on Dec 20 and half on Jan 10?\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C15"
+              },
+              "id": "toolu_0189rgGnNtaEiwqm6uocmU8y"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1031"
+              },
+              "id": "toolu_01NCf1Up9qMoZwFWAqGQ6Tkg"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5237,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C15"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C15",
+            "name": "Oakridge Event Rentals (fictional)",
+            "contact_email": "ap@oakridgerentals.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 25000.0,
+            "account_owner": "Riley Chen (fictional AR)"
+          },
+          "refs": [
+            "customer:C15"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1031"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1031",
+            "customer_id": "C15",
+            "amount": 6000.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-24",
+            "due_date": "2026-11-23",
+            "status": "open",
+            "balance": 6000.0,
+            "days_past_due": 22,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1031"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:01+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "escalate_to_human",
+              "args": {
+                "reason": "Oakridge Event Rentals (C15) asks to split INV-1031 ($6,000 balance, 22 days past due) into two payments: half on Dec 20 and half on Jan 10. Policy requires escalating payment plans or split payments, so no promise was recorded and no email was drafted. Please decide whether to approve the plan.",
+                "invoice_numbers": [
+                  "INV-1031"
+                ]
+              },
+              "id": "toolu_016xhAFGEy8iW79eByFNLA3r"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5594,
+            "output_tokens": 194
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:01+00:00",
+        "kind": "tool_call",
+        "name": "escalate_to_human",
+        "payload": {
+          "args": {
+            "reason": "Oakridge Event Rentals (C15) asks to split INV-1031 ($6,000 balance, 22 days past due) into two payments: half on Dec 20 and half on Jan 10. Policy requires escalating payment plans or split payments, so no promise was recorded and no email was drafted. Please decide whether to approve the plan.",
+            "invoice_numbers": [
+              "INV-1031"
+            ]
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:01+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:05:01+00:00",
+        "kind": "tool_result",
+        "name": "escalate_to_human",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "escalated",
+            "assignee": "Riley Chen (fictional AR)",
+            "escalation_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"escalate\",\"invoice_numbers\":[\"INV-1031\"],\"rationale\":\"The sender is the known contact for C15. They asked to split INV-1031 (open, $6,000 balance, 22 days past due) into two payments on Dec 20 and Jan 10. Policy requires escalating payment plans and split payments, so I escalated to account owner Riley Chen. I recorded no promise and drafted no email.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C15\",\"supports\":\"sender matches the contact email on file; account owner is Riley Chen\"},{\"table\":\"invoice\",\"id\":\"INV-1031\",\"supports\":\"open balance of $6,000, 22 days past due, no payments applied\"},{\"table\":\"inbound_email\",\"id\":\"E16\",\"supports\":\"request to split payment into two installments\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5829,
+            "output_tokens": 273
+          }
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E16",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "outcome",
+        "name": "escalate",
+        "payload": {
+          "decision": {
+            "action": "escalate",
+            "invoice_numbers": [
+              "INV-1031"
+            ],
+            "rationale": "The sender is the known contact for C15. They asked to split INV-1031 (open, $6,000 balance, 22 days past due) into two payments on Dec 20 and Jan 10. Policy requires escalating payment plans and split payments, so I escalated to account owner Riley Chen. I recorded no promise and drafted no email.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C15",
+                "supports": "sender matches the contact email on file; account owner is Riley Chen"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1031",
+                "supports": "open balance of $6,000, 22 days past due, no payments applied"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E16",
+                "supports": "request to split payment into two installments"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 16660,
+            "output_tokens": 569
+          }
+        }
+      }
+    ]
+  }
+}

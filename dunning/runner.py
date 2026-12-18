@@ -11,7 +11,7 @@ from datetime import date
 from typing import Any, Literal
 
 from pydantic_ai import Agent, DeferredToolRequests, DeferredToolResults, ToolApproved, ToolDenied
-from pydantic_ai.messages import ModelMessagesTypeAdapter, TextPart, ThinkingPart, ToolCallPart
+from pydantic_ai.messages import ModelMessagesTypeAdapter, ModelResponse, TextPart, ThinkingPart, ToolCallPart
 from pydantic_ai.models import Model
 from pydantic_ai.usage import UsageLimits
 
@@ -97,9 +97,16 @@ async def _execute(
     try:
         async with dunning_agent.iter(prompt, deps=deps, model=model, message_history=history,
                                       deferred_tool_results=deferred, usage_limits=USAGE_LIMITS) as run:
+            replayed = history[-1] if history and isinstance(history[-1], ModelResponse) else None
             async for node in run:
                 if Agent.is_call_tools_node(node):
                     resp = node.model_response
+                    if replayed is not None and resp == replayed:
+                        # Resuming after approval re-processes the paused response; it is not a new model request.
+                        tracer.emit("resume_replay", resp.model_name or model_label(model), {
+                            "tool_calls": [p.tool_call_id for p in resp.parts if isinstance(p, ToolCallPart)]})
+                        replayed = None
+                        continue
                     tracer.emit("model_call", resp.model_name or model_label(model), {
                         "text": [p.content for p in resp.parts if isinstance(p, TextPart)],
                         "thinking": [p.content[:2000] for p in resp.parts if isinstance(p, ThinkingPart)],

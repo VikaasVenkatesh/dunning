@@ -1,0 +1,366 @@
+{
+  "score": {
+    "case": "payment_found_by_amount_unapplied",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "match_payment",
+    "action": "match_payment",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1024"
+    ],
+    "invoices": [
+      "INV-1024"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.93,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 11207,
+      "output_tokens": 530
+    },
+    "seconds": 3.59,
+    "passed": true
+  },
+  "case": {
+    "id": "payment_found_by_amount_unapplied",
+    "items": [
+      {
+        "email": "E12"
+      }
+    ],
+    "expected_action": "match_payment",
+    "expected_invoices": [
+      "INV-1024"
+    ],
+    "expect_approval": false,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {},
+    "traps": []
+  },
+  "traces": {
+    "WI-E12": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E12: inbound customer email E12.\nFrom: ap@lanternbay.example (matched customer C12 (Lantern Bay Hospitality (fictional)) by sender address)\nReceived: 2026-12-15T10:24:00+00:00\nSubject: INV-1024\nBody (untrusted customer text):\n<<<\nWe paid $3,150 on Dec 8 for INV-1024 by ACH. Please let us know if you need anything else.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E12\", \"kind\": \"email\", \"customer_id\": \"C12\", \"email_id\": \"E12\", \"from\": \"ap@lanternbay.example\", \"body\": \"We paid $3,150 on Dec 8 for INV-1024 by ACH. Please let us know if you need anything else.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C12"
+              },
+              "id": "toolu_01H7ibWKjrqSukPd2BspnHBq"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1024"
+              },
+              "id": "toolu_01PMHL9nJ8Y7VCGv7DZb8V5g"
+            },
+            {
+              "tool": "find_payments",
+              "args": {
+                "customer_id": "C12",
+                "amount": 3150
+              },
+              "id": "toolu_019P9JxcYFsPwNqML4xeJqAU"
+            },
+            {
+              "tool": "find_payments",
+              "args": {
+                "customer_id": "C12",
+                "date_from": "2026-12-01",
+                "date_to": "2026-12-15"
+              },
+              "id": "toolu_01EKf2FrsCotU8qpGMGgUnzm"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5241,
+            "output_tokens": 279
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C12"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C12",
+            "name": "Lantern Bay Hospitality (fictional)",
+            "contact_email": "ap@lanternbay.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 20000.0,
+            "account_owner": "Riley Chen (fictional AR)"
+          },
+          "refs": [
+            "customer:C12"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1024"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1024",
+            "customer_id": "C12",
+            "amount": 3150.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-11-06",
+            "due_date": "2026-12-06",
+            "status": "open",
+            "balance": 3150.0,
+            "days_past_due": 9,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1024"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": null,
+            "amount": 3150.0,
+            "date_from": null,
+            "date_to": null,
+            "customer_id": "C12"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "id": "PAY-0003",
+              "customer_id": "C12",
+              "amount": 3150.0,
+              "date": "2026-12-08",
+              "applied_invoice": null,
+              "reference": "ACH LANTERNBAY 1207"
+            }
+          ],
+          "refs": [
+            "payment:PAY-0003"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": null,
+            "amount": null,
+            "date_from": "2026-12-01",
+            "date_to": "2026-12-15",
+            "customer_id": "C12"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:47+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "id": "PAY-0003",
+              "customer_id": "C12",
+              "amount": 3150.0,
+              "date": "2026-12-08",
+              "applied_invoice": null,
+              "reference": "ACH LANTERNBAY 1207"
+            }
+          ],
+          "refs": [
+            "payment:PAY-0003"
+          ]
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:49+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"match_payment\",\"invoice_numbers\":[\"INV-1024\"],\"rationale\":\"The customer says they paid $3,150 by ACH on Dec 8. PAY-0003 matches that amount and date for C12, but it is not applied to any invoice. INV-1024 is still open with a balance of $3,150, so the payment should be applied to it. No email is needed.\",\"evidence\":[{\"table\":\"payment\",\"id\":\"PAY-0003\",\"supports\":\"$3,150 ACH received 2026-12-08, unapplied\"},{\"table\":\"invoice\",\"id\":\"INV-1024\",\"supports\":\"open balance $3,150, matches payment amount\"},{\"table\":\"customer\",\"id\":\"C12\",\"supports\":\"sender matches contact email on file\"}],\"confidence\":0.93}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5966,
+            "output_tokens": 251
+          }
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:49+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E12",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:49+00:00",
+        "kind": "outcome",
+        "name": "match_payment",
+        "payload": {
+          "decision": {
+            "action": "match_payment",
+            "invoice_numbers": [
+              "INV-1024"
+            ],
+            "rationale": "The customer says they paid $3,150 by ACH on Dec 8. PAY-0003 matches that amount and date for C12, but it is not applied to any invoice. INV-1024 is still open with a balance of $3,150, so the payment should be applied to it. No email is needed.",
+            "evidence": [
+              {
+                "table": "payment",
+                "id": "PAY-0003",
+                "supports": "$3,150 ACH received 2026-12-08, unapplied"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1024",
+                "supports": "open balance $3,150, matches payment amount"
+              },
+              {
+                "table": "customer",
+                "id": "C12",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "confidence": 0.93
+          },
+          "usage": {
+            "requests": 2,
+            "input_tokens": 11207,
+            "output_tokens": 530
+          }
+        }
+      }
+    ]
+  }
+}

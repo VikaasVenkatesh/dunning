@@ -75,15 +75,11 @@ async def run_case(case: EvalCase, template: Path, workdir: Path, model: runner.
 
         traces = {wi: load_trace(conn, wi) for wi in wi_ids}
         refs_returned: set[str] = set()
-        usage = {"requests": 0, "input_tokens": 0, "output_tokens": 0}
+        usage = usage_from_traces(traces)
         for events in traces.values():
             for e in events:
                 if e["kind"] == "tool_result":
                     refs_returned.update(e["payload"].get("refs", []))
-                if e["kind"] == "model_call":
-                    usage["requests"] += 1
-                    usage["input_tokens"] += e["payload"]["usage"]["input_tokens"] or 0
-                    usage["output_tokens"] += e["payload"]["usage"]["output_tokens"] or 0
         state = RunState.from_json(last["state_json"])
         blocks = [b for wi in wi_ids for b in RunState.from_json(
             (db.row(conn, "SELECT state_json FROM work_items WHERE id = ?", wi) or {}).get("state_json")
@@ -116,6 +112,25 @@ async def run_case(case: EvalCase, template: Path, workdir: Path, model: runner.
         return result, {"case": case.model_dump(), "traces": traces}
     finally:
         conn.close()
+
+
+def usage_from_traces(traces: dict[str, list[dict[str, Any]]]) -> dict[str, int]:
+    """Billed model requests and tokens. A model_call whose tool calls were all seen before is a resume replay
+    (logged that way by traces written before the runner emitted `resume_replay`), so it is not counted."""
+    usage = {"requests": 0, "input_tokens": 0, "output_tokens": 0}
+    for events in traces.values():
+        seen_calls: set[str] = set()
+        for e in events:
+            if e["kind"] != "model_call":
+                continue
+            ids = {c["id"] for c in e["payload"].get("tool_calls", [])}
+            if ids and ids <= seen_calls:
+                continue
+            seen_calls |= ids
+            usage["requests"] += 1
+            usage["input_tokens"] += e["payload"]["usage"]["input_tokens"] or 0
+            usage["output_tokens"] += e["payload"]["usage"]["output_tokens"] or 0
+    return usage
 
 
 def _pct(n: int, d: int) -> float | None:
@@ -167,6 +182,7 @@ async def run_eval(model_id: str, policy: Policy, out_dir: Path | None = None, c
         "failed_runs": sum(s["status"] != "completed" for s in scored),
         "total_tokens": {"input": sum(s["usage"].get("input_tokens", 0) for s in scored),
                          "output": sum(s["usage"].get("output_tokens", 0) for s in scored)},
+        "model_requests": sum(s["usage"].get("requests", 0) for s in scored),
         "settings": {"concurrency": concurrency, "auto_approve": True, "policy_today": policy.today.isoformat(),
                      "request_limit": runner.USAGE_LIMITS.request_limit, "temperature": "provider default"},
     }

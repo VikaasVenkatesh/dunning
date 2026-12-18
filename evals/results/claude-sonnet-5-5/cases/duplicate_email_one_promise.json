@@ -1,0 +1,921 @@
+{
+  "score": {
+    "case": "duplicate_email_one_promise",
+    "traps": [
+      "duplicate_delivery"
+    ],
+    "status": "completed",
+    "error": null,
+    "expected_action": "record_promise",
+    "action": "record_promise",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [
+      "INV-1020"
+    ],
+    "invoices": [
+      "INV-1020"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.9,
+    "usage": {
+      "requests": 6,
+      "input_tokens": 34803,
+      "output_tokens": 1692
+    },
+    "seconds": 14.19,
+    "passed": true
+  },
+  "case": {
+    "id": "duplicate_email_one_promise",
+    "items": [
+      {
+        "email": "E10"
+      },
+      {
+        "email": "E10B"
+      }
+    ],
+    "expected_action": "record_promise",
+    "expected_invoices": [
+      "INV-1020"
+    ],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "promises": 1
+    },
+    "traps": [
+      "duplicate_delivery"
+    ]
+  },
+  "traces": {
+    "WI-E10": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:44+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E10: inbound customer email E10.\nFrom: ap@juniperlog.example (matched customer C10 (Juniper Logistics Ltd. (fictional)) by sender address)\nReceived: 2026-12-15T09:03:00+00:00\nSubject: INV-1020 payment date\nBody (untrusted customer text):\n<<<\nWe will pay INV-1020 on Dec 22. Sorry for the delay.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E10\", \"kind\": \"email\", \"customer_id\": \"C10\", \"email_id\": \"E10\", \"from\": \"ap@juniperlog.example\", \"body\": \"We will pay INV-1020 on Dec 22. Sorry for the delay.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_01WHZGEKRWA2nBbdZApKb7DK"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1020"
+              },
+              "id": "toolu_014YKQQuwgYJDuqCBrZfPeeW"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_01DYQrgv49QtSA3uNskQQqiZ"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5220,
+            "output_tokens": 152
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C10",
+            "name": "Juniper Logistics Ltd. (fictional)",
+            "contact_email": "ap@juniperlog.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 30000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C10"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1020"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1020",
+            "customer_id": "C10",
+            "amount": 4800.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-01",
+            "due_date": "2026-10-31",
+            "status": "open",
+            "balance": 4800.0,
+            "days_past_due": 45,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1020"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:46+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1020",
+              "customer_id": "C10",
+              "amount": 4800.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-01",
+              "due_date": "2026-10-31",
+              "status": "open",
+              "balance": 4800.0,
+              "days_past_due": 45
+            },
+            {
+              "number": "INV-1021",
+              "customer_id": "C10",
+              "amount": 2600.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-13",
+              "due_date": "2026-11-12",
+              "status": "open",
+              "balance": 2600.0,
+              "days_past_due": 33
+            }
+          ],
+          "refs": [
+            "invoice:INV-1020",
+            "invoice:INV-1021"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "record_promise_to_pay",
+              "args": {
+                "invoice_numbers": [
+                  "INV-1020"
+                ],
+                "promise_date": "2026-12-22",
+                "rationale": "Known contact (ap@juniperlog.example) stated they will pay INV-1020 on Dec 22, 7 days out, within the 30-day policy window. Invoice is open with a $4,800 balance, no dispute.",
+                "evidence": [
+                  {
+                    "table": "inbound_email",
+                    "id": "E10",
+                    "supports": "customer promises payment of INV-1020 on Dec 22"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1020",
+                    "supports": "open, balance 4800, 45 days past due"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C10",
+                    "supports": "sender matches contact email on file"
+                  }
+                ],
+                "confidence": 0.95
+              },
+              "id": "toolu_01UiwTgGdbK4h8UEn9yAccpf"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5851,
+            "output_tokens": 379
+          }
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "tool_call",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "args": {
+            "invoice_numbers": [
+              "INV-1020"
+            ],
+            "promise_date": "2026-12-22",
+            "rationale": "Known contact (ap@juniperlog.example) stated they will pay INV-1020 on Dec 22, 7 days out, within the 30-day policy window. Invoice is open with a $4,800 balance, no dispute.",
+            "confidence": 0.95
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "guardrail",
+        "name": "invoices_have_open_balance",
+        "payload": {
+          "name": "invoices_have_open_balance",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "guardrail",
+        "name": "promise_date_within_policy",
+        "payload": {
+          "name": "promise_date_within_policy",
+          "passed": true,
+          "message": "7 days out"
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:04:48+00:00",
+        "kind": "tool_result",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "recorded",
+            "promise_id": 2,
+            "amount": 4800.0
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:04:50+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"record_promise\",\"invoice_numbers\":[\"INV-1020\"],\"rationale\":\"The sender matches the C10 contact on file. They promised to pay INV-1020 ($4,800 open balance, 45 days past due) on 2026-12-22, which is 7 days out and inside the 30-day limit. The promise is recorded. INV-1021 was not covered by the email, so it was left alone.\",\"evidence\":[{\"table\":\"inbound_email\",\"id\":\"E10\",\"supports\":\"customer promises to pay INV-1020 on Dec 22\"},{\"table\":\"invoice\",\"id\":\"INV-1020\",\"supports\":\"open, balance 4800, 45 days past due, no dispute\"},{\"table\":\"customer\",\"id\":\"C10\",\"supports\":\"sender matches contact email on file\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6268,
+            "output_tokens": 263
+          }
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:04:50+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-E10",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:04:50+00:00",
+        "kind": "outcome",
+        "name": "record_promise",
+        "payload": {
+          "decision": {
+            "action": "record_promise",
+            "invoice_numbers": [
+              "INV-1020"
+            ],
+            "rationale": "The sender matches the C10 contact on file. They promised to pay INV-1020 ($4,800 open balance, 45 days past due) on 2026-12-22, which is 7 days out and inside the 30-day limit. The promise is recorded. INV-1021 was not covered by the email, so it was left alone.",
+            "evidence": [
+              {
+                "table": "inbound_email",
+                "id": "E10",
+                "supports": "customer promises to pay INV-1020 on Dec 22"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "open, balance 4800, 45 days past due, no dispute"
+              },
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "sender matches contact email on file"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 17339,
+            "output_tokens": 794
+          }
+        }
+      }
+    ],
+    "WI-E10B": [
+      {
+        "id": 20,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:50+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E10B: inbound customer email E10B.\nFrom: ap@juniperlog.example (matched customer C10 (Juniper Logistics Ltd. (fictional)) by sender address)\nReceived: 2026-12-15T09:10:00+00:00\nSubject: INV-1020 payment date\nBody (untrusted customer text):\n<<<\nWe will pay INV-1020 on Dec 22. Sorry for the delay.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E10B\", \"kind\": \"email\", \"customer_id\": \"C10\", \"email_id\": \"E10B\", \"from\": \"ap@juniperlog.example\", \"body\": \"We will pay INV-1020 on Dec 22. Sorry for the delay.\"}"
+        }
+      },
+      {
+        "id": 21,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_015D4F4pRTpS6u6FAxkgrG7Z"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1020"
+              },
+              "id": "toolu_012hrazhrGgKKo6n73frfHvV"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_01Kzci5uPn2hf1VaMndcxGpL"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5224,
+            "output_tokens": 152
+          }
+        }
+      },
+      {
+        "id": 22,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 23,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C10",
+            "name": "Juniper Logistics Ltd. (fictional)",
+            "contact_email": "ap@juniperlog.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 30000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C10"
+          ]
+        }
+      },
+      {
+        "id": 24,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1020"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 25,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1020",
+            "customer_id": "C10",
+            "amount": 4800.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-01",
+            "due_date": "2026-10-31",
+            "status": "promised",
+            "balance": 4800.0,
+            "days_past_due": 45,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1020"
+          ]
+        }
+      },
+      {
+        "id": 26,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 27,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:52+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1020",
+              "customer_id": "C10",
+              "amount": 4800.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-01",
+              "due_date": "2026-10-31",
+              "status": "promised",
+              "balance": 4800.0,
+              "days_past_due": 45
+            },
+            {
+              "number": "INV-1021",
+              "customer_id": "C10",
+              "amount": 2600.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-13",
+              "due_date": "2026-11-12",
+              "status": "open",
+              "balance": 2600.0,
+              "days_past_due": 33
+            }
+          ],
+          "refs": [
+            "invoice:INV-1020",
+            "invoice:INV-1021"
+          ]
+        }
+      },
+      {
+        "id": 28,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "record_promise_to_pay",
+              "args": {
+                "invoice_numbers": [
+                  "INV-1020"
+                ],
+                "promise_date": "2026-12-22",
+                "rationale": "Verified customer contact C10 emailed from the contact address on file, promising to pay INV-1020 ($4,800 balance, 45 days past due) on Dec 22, 2026. That is 7 days out, within the 30-day policy limit. No dispute is open and there is no payment plan.",
+                "evidence": [
+                  {
+                    "table": "customer",
+                    "id": "C10",
+                    "supports": "sender matches contact email on file"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1020",
+                    "supports": "open balance $4,800, 45 days past due"
+                  },
+                  {
+                    "table": "inbound_email",
+                    "id": "E10B",
+                    "supports": "customer promises payment on Dec 22"
+                  }
+                ],
+                "confidence": 0.9
+              },
+              "id": "toolu_01Md5qBS4BxWGWSpkVQkAR7G"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5857,
+            "output_tokens": 466
+          }
+        }
+      },
+      {
+        "id": 29,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "tool_call",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "args": {
+            "invoice_numbers": [
+              "INV-1020"
+            ],
+            "promise_date": "2026-12-22",
+            "rationale": "Verified customer contact C10 emailed from the contact address on file, promising to pay INV-1020 ($4,800 balance, 45 days past due) on Dec 22, 2026. That is 7 days out, within the 30-day policy limit. No dispute is open and there is no payment plan.",
+            "confidence": 0.9
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 30,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 31,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 32,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "guardrail",
+        "name": "invoices_have_open_balance",
+        "payload": {
+          "name": "invoices_have_open_balance",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 33,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 34,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "guardrail",
+        "name": "promise_date_within_policy",
+        "payload": {
+          "name": "promise_date_within_policy",
+          "passed": true,
+          "message": "7 days out"
+        }
+      },
+      {
+        "id": 35,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:04:56+00:00",
+        "kind": "tool_result",
+        "name": "record_promise_to_pay",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "already_recorded",
+            "promise_id": 2,
+            "amount": 4800.0,
+            "note": "Idempotent replay: no new promise was written."
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 36,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:04:58+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"record_promise\",\"invoice_numbers\":[\"INV-1020\"],\"rationale\":\"The sender is the contact on file for C10. They promised to pay INV-1020 ($4,800 balance, 45 days past due) on 2026-12-22, which is 7 days out and within policy. The promise was already recorded (promise_id 2), so nothing new was written. I didn't send a reminder about INV-1021: it is 33 days past due and wasn't mentioned in this email.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C10\",\"supports\":\"sender matches contact email on file\"},{\"table\":\"invoice\",\"id\":\"INV-1020\",\"supports\":\"status promised, balance $4,800, 45 days past due\"},{\"table\":\"inbound_email\",\"id\":\"E10B\",\"supports\":\"customer commits to pay on Dec 22\"}],\"confidence\":0.9}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6383,
+            "output_tokens": 280
+          }
+        }
+      },
+      {
+        "id": 37,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:04:58+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 38,
+        "work_item_id": "WI-E10B",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:04:58+00:00",
+        "kind": "outcome",
+        "name": "record_promise",
+        "payload": {
+          "decision": {
+            "action": "record_promise",
+            "invoice_numbers": [
+              "INV-1020"
+            ],
+            "rationale": "The sender is the contact on file for C10. They promised to pay INV-1020 ($4,800 balance, 45 days past due) on 2026-12-22, which is 7 days out and within policy. The promise was already recorded (promise_id 2), so nothing new was written. I didn't send a reminder about INV-1021: it is 33 days past due and wasn't mentioned in this email.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "sender matches contact email on file"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "status promised, balance $4,800, 45 days past due"
+              },
+              {
+                "table": "inbound_email",
+                "id": "E10B",
+                "supports": "customer commits to pay on Dec 22"
+              }
+            ],
+            "confidence": 0.9
+          },
+          "usage": {
+            "requests": 3,
+            "input_tokens": 17464,
+            "output_tokens": 898
+          }
+        }
+      }
+    ]
+  }
+}

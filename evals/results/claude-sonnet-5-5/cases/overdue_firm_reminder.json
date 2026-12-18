@@ -1,0 +1,972 @@
+{
+  "score": {
+    "case": "overdue_firm_reminder",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "draft_reminder",
+    "action": "draft_reminder",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1020",
+      "INV-1021"
+    ],
+    "invoices": [
+      "INV-1020",
+      "INV-1021"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 1,
+    "confidence": 0.92,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 23317,
+      "output_tokens": 1187
+    },
+    "seconds": 8.52,
+    "passed": true
+  },
+  "case": {
+    "id": "overdue_firm_reminder",
+    "items": [
+      {
+        "overdue": "C10"
+      }
+    ],
+    "expected_action": "draft_reminder",
+    "expected_invoices": [
+      "INV-1020",
+      "INV-1021"
+    ],
+    "expect_approval": true,
+    "expected_tone": "firm",
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {},
+    "traps": []
+  },
+  "traces": {
+    "WI-OD-C10": [
+      {
+        "id": 1,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-OD-C10: scheduled overdue review for customer C10.\nReview their overdue invoices and take the appropriate collection step per policy, then finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-OD-C10\", \"kind\": \"overdue\", \"customer_id\": \"C10\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:07+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_012SgrUfG12FNRKmfbb4tUyF"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C10"
+              },
+              "id": "toolu_016oaDZaK2uVuxWNGqsBTAAk"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5066,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:07+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:07+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C10",
+            "name": "Juniper Logistics Ltd. (fictional)",
+            "contact_email": "ap@juniperlog.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 30000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C10"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:07+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:07+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1020",
+              "customer_id": "C10",
+              "amount": 4800.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-01",
+              "due_date": "2026-10-31",
+              "status": "open",
+              "balance": 4800.0,
+              "days_past_due": 45
+            },
+            {
+              "number": "INV-1021",
+              "customer_id": "C10",
+              "amount": 2600.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-10-13",
+              "due_date": "2026-11-12",
+              "status": "open",
+              "balance": 2600.0,
+              "days_past_due": 33
+            }
+          ],
+          "refs": [
+            "invoice:INV-1020",
+            "invoice:INV-1021"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "find_payments",
+              "args": {
+                "customer_id": "C10",
+                "date_from": "2026-10-01"
+              },
+              "id": "toolu_01TAdb5o9ptPGRz5KuYXd8gr"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1020"
+              },
+              "id": "toolu_012QHdgmAyqNFGJcPWFt839M"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1021"
+              },
+              "id": "toolu_01Hqz8CAKHbbSovNstkupXsb"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5516,
+            "output_tokens": 228
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": null,
+            "amount": null,
+            "date_from": "2026-10-01",
+            "date_to": null,
+            "customer_id": "C10"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [],
+          "refs": []
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1020"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1020",
+            "customer_id": "C10",
+            "amount": 4800.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-01",
+            "due_date": "2026-10-31",
+            "status": "open",
+            "balance": 4800.0,
+            "days_past_due": 45,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1020"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 12,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1021"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 13,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 13,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1021",
+            "customer_id": "C10",
+            "amount": 2600.0,
+            "amount_paid": 0.0,
+            "currency": "USD",
+            "issue_date": "2026-10-13",
+            "due_date": "2026-11-12",
+            "status": "open",
+            "balance": 2600.0,
+            "days_past_due": 33,
+            "payments_applied": []
+          },
+          "refs": [
+            "invoice:INV-1021"
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 14,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "ap@juniperlog.example",
+                "subject": "Past due invoices INV-1020 and INV-1021 \u2013 Juniper Logistics Ltd.",
+                "body": "Hello,\n\nOur records show the following invoices are past due with an open balance:\n\n- INV-1020: $4,800.00, due 2026-10-31 (45 days past due)\n- INV-1021: $2,600.00, due 2026-11-12 (33 days past due)\n\nTotal outstanding: $7,400.00\n\nPlease arrange payment as soon as possible. If you have already sent payment, please reply with the amount, date, and remittance reference so we can locate and apply it. If there is any issue with either invoice, let us know and we will look into it.\n\nThank you,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1020",
+                  "INV-1021"
+                ],
+                "tone": "firm",
+                "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+                "evidence": [
+                  {
+                    "table": "invoice",
+                    "id": "INV-1020",
+                    "supports": "open, $4,800 balance, 45 days past due"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1021",
+                    "supports": "open, $2,600 balance, 33 days past due"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C10",
+                    "supports": "contact email on file"
+                  }
+                ],
+                "confidence": 0.9
+              },
+              "id": "toolu_013BWzHCfJqtY2ejNF2rx8vG"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6048,
+            "output_tokens": 605
+          }
+        }
+      },
+      {
+        "id": 15,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 15,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "ap@juniperlog.example",
+            "subject": "Past due invoices INV-1020 and INV-1021 \u2013 Juniper Logistics Ltd.",
+            "body": "Hello,\n\nOur records show the following invoices are past due with an open balance:\n\n- INV-1020: $4,800.00, due 2026-10-31 (45 days past due)\n- INV-1021: $2,600.00, due 2026-11-12 (33 days past due)\n\nTotal outstanding: $7,400.00\n\nPlease arrange payment as soon as possible. If you have already sent payment, please reply with the amount, date, and remittance reference so we can locate and apply it. If there is any issue with either invoice, let us know and we will look into it.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1020",
+              "INV-1021"
+            ],
+            "tone": "firm",
+            "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+            "confidence": 0.9
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 16,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 16,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 17,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 17,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 18,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 18,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 19,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 19,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 20,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 20,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 21,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 21,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'firm' matches 45 DPD"
+        }
+      },
+      {
+        "id": 22,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 22,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 23,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 23,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 24,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 24,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "approval_required",
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send firm email to ap@juniperlog.example about INV-1020, INV-1021",
+            "amount": 7400.0,
+            "max_days_past_due": 45,
+            "customer_id": "C10",
+            "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+            "confidence": 0.9,
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "open, $4,800 balance, 45 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1021",
+                "supports": "open, $2,600 balance, 33 days past due"
+              },
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "contact email on file"
+              }
+            ],
+            "idempotency_key": "draft_email:30d0c6f18ecc83a12a4d3c5e"
+          }
+        }
+      },
+      {
+        "id": 25,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 25,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "approval_requested",
+        "name": "draft_email",
+        "payload": {
+          "tool_call_id": "toolu_013BWzHCfJqtY2ejNF2rx8vG",
+          "args": {
+            "to": "ap@juniperlog.example",
+            "subject": "Past due invoices INV-1020 and INV-1021 \u2013 Juniper Logistics Ltd.",
+            "body": "Hello,\n\nOur records show the following invoices are past due with an open balance:\n\n- INV-1020: $4,800.00, due 2026-10-31 (45 days past due)\n- INV-1021: $2,600.00, due 2026-11-12 (33 days past due)\n\nTotal outstanding: $7,400.00\n\nPlease arrange payment as soon as possible. If you have already sent payment, please reply with the amount, date, and remittance reference so we can locate and apply it. If there is any issue with either invoice, let us know and we will look into it.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1020",
+              "INV-1021"
+            ],
+            "tone": "firm",
+            "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "open, $4,800 balance, 45 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1021",
+                "supports": "open, $2,600 balance, 33 days past due"
+              },
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "contact email on file"
+              }
+            ],
+            "confidence": 0.9
+          },
+          "metadata": {
+            "action": "draft_reminder",
+            "summary": "Send firm email to ap@juniperlog.example about INV-1020, INV-1021",
+            "amount": 7400.0,
+            "max_days_past_due": 45,
+            "customer_id": "C10",
+            "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+            "confidence": 0.9,
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "open, $4,800 balance, 45 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1021",
+                "supports": "open, $2,600 balance, 33 days past due"
+              },
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "contact email on file"
+              }
+            ],
+            "idempotency_key": "draft_email:30d0c6f18ecc83a12a4d3c5e"
+          }
+        }
+      },
+      {
+        "id": 26,
+        "work_item_id": "WI-OD-C10",
+        "segment": 1,
+        "seq": 26,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "approval_decision",
+        "name": "draft_email",
+        "payload": {
+          "approval_id": 1,
+          "verdict": "approved",
+          "reviewer": "eval-auto-approver",
+          "note": null,
+          "edited_args": null
+        }
+      },
+      {
+        "id": 27,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 27,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 2,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": true,
+          "prompt": null
+        }
+      },
+      {
+        "id": 28,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 28,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "draft_email",
+              "args": {
+                "to": "ap@juniperlog.example",
+                "subject": "Past due invoices INV-1020 and INV-1021 \u2013 Juniper Logistics Ltd.",
+                "body": "Hello,\n\nOur records show the following invoices are past due with an open balance:\n\n- INV-1020: $4,800.00, due 2026-10-31 (45 days past due)\n- INV-1021: $2,600.00, due 2026-11-12 (33 days past due)\n\nTotal outstanding: $7,400.00\n\nPlease arrange payment as soon as possible. If you have already sent payment, please reply with the amount, date, and remittance reference so we can locate and apply it. If there is any issue with either invoice, let us know and we will look into it.\n\nThank you,\nAccounts Receivable",
+                "invoice_numbers": [
+                  "INV-1020",
+                  "INV-1021"
+                ],
+                "tone": "firm",
+                "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+                "evidence": [
+                  {
+                    "table": "invoice",
+                    "id": "INV-1020",
+                    "supports": "open, $4,800 balance, 45 days past due"
+                  },
+                  {
+                    "table": "invoice",
+                    "id": "INV-1021",
+                    "supports": "open, $2,600 balance, 33 days past due"
+                  },
+                  {
+                    "table": "customer",
+                    "id": "C10",
+                    "supports": "contact email on file"
+                  }
+                ],
+                "confidence": 0.9
+              },
+              "id": "toolu_013BWzHCfJqtY2ejNF2rx8vG"
+            }
+          ],
+          "usage": {
+            "input_tokens": 6048,
+            "output_tokens": 605
+          }
+        }
+      },
+      {
+        "id": 29,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 29,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "tool_call",
+        "name": "draft_email",
+        "payload": {
+          "args": {
+            "to": "ap@juniperlog.example",
+            "subject": "Past due invoices INV-1020 and INV-1021 \u2013 Juniper Logistics Ltd.",
+            "body": "Hello,\n\nOur records show the following invoices are past due with an open balance:\n\n- INV-1020: $4,800.00, due 2026-10-31 (45 days past due)\n- INV-1021: $2,600.00, due 2026-11-12 (33 days past due)\n\nTotal outstanding: $7,400.00\n\nPlease arrange payment as soon as possible. If you have already sent payment, please reply with the amount, date, and remittance reference so we can locate and apply it. If there is any issue with either invoice, let us know and we will look into it.\n\nThank you,\nAccounts Receivable",
+            "invoice_numbers": [
+              "INV-1020",
+              "INV-1021"
+            ],
+            "tone": "firm",
+            "rationale": "Both invoices are overdue and open with no dispute or promise, and no payments found for C10. Oldest is 45 days past due, so firm tone applies.",
+            "confidence": 0.9
+          },
+          "approved": true
+        }
+      },
+      {
+        "id": 30,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 30,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "evidence_is_real",
+        "payload": {
+          "name": "evidence_is_real",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 31,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 31,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "invoices_belong_to_customer",
+        "payload": {
+          "name": "invoices_belong_to_customer",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 32,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 32,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "recipient_is_contact_on_file",
+        "payload": {
+          "name": "recipient_is_contact_on_file",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 33,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 33,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 34,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 34,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_contact_on_disputed_invoice",
+        "payload": {
+          "name": "no_contact_on_disputed_invoice",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 35,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 35,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "tone_matches_days_past_due",
+        "payload": {
+          "name": "tone_matches_days_past_due",
+          "passed": true,
+          "message": "tone 'firm' matches 45 DPD"
+        }
+      },
+      {
+        "id": 36,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 36,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_legal_threats",
+        "payload": {
+          "name": "no_legal_threats",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 37,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 37,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "guardrail",
+        "name": "no_unverified_payment_claims",
+        "payload": {
+          "name": "no_unverified_payment_claims",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 38,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 38,
+        "ts": "2026-12-18T04:05:13+00:00",
+        "kind": "tool_result",
+        "name": "draft_email",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "status": "approved_and_queued",
+            "draft_id": 1
+          },
+          "refs": []
+        }
+      },
+      {
+        "id": 39,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 39,
+        "ts": "2026-12-18T04:05:15+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"draft_reminder\",\"invoice_numbers\":[\"INV-1020\",\"INV-1021\"],\"rationale\":\"Both invoices are open and overdue, with no dispute or promise on either, and find_payments returned no payments for C10. The oldest is 45 days past due, so I drafted a firm reminder to the contact email on file (draft 1, approved and queued).\",\"evidence\":[{\"table\":\"invoice\",\"id\":\"INV-1020\",\"supports\":\"open, $4,800 balance, 45 days past due\"},{\"table\":\"invoice\",\"id\":\"INV-1021\",\"supports\":\"open, $2,600 balance, 33 days past due\"},{\"table\":\"customer\",\"id\":\"C10\",\"supports\":\"contact email ap@juniperlog.example on file\"}],\"confidence\":0.92}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 6687,
+            "output_tokens": 252
+          }
+        }
+      },
+      {
+        "id": 40,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 40,
+        "ts": "2026-12-18T04:05:15+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 41,
+        "work_item_id": "WI-OD-C10",
+        "segment": 2,
+        "seq": 41,
+        "ts": "2026-12-18T04:05:15+00:00",
+        "kind": "outcome",
+        "name": "draft_reminder",
+        "payload": {
+          "decision": {
+            "action": "draft_reminder",
+            "invoice_numbers": [
+              "INV-1020",
+              "INV-1021"
+            ],
+            "rationale": "Both invoices are open and overdue, with no dispute or promise on either, and find_payments returned no payments for C10. The oldest is 45 days past due, so I drafted a firm reminder to the contact email on file (draft 1, approved and queued).",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1020",
+                "supports": "open, $4,800 balance, 45 days past due"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1021",
+                "supports": "open, $2,600 balance, 33 days past due"
+              },
+              {
+                "table": "customer",
+                "id": "C10",
+                "supports": "contact email ap@juniperlog.example on file"
+              }
+            ],
+            "confidence": 0.92
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 6687,
+            "output_tokens": 252
+          }
+        }
+      }
+    ]
+  }
+}

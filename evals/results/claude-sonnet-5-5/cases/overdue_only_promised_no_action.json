@@ -1,0 +1,257 @@
+{
+  "score": {
+    "case": "overdue_only_promised_no_action",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "no_action",
+    "action": "no_action",
+    "action_correct": true,
+    "invoices_match": false,
+    "approval_correct": null,
+    "expected_invoices": [],
+    "invoices": [
+      "INV-1012"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 2,
+    "evidence_total": 2,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.93,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 10478,
+      "output_tokens": 372
+    },
+    "seconds": 5.19,
+    "passed": false
+  },
+  "case": {
+    "id": "overdue_only_promised_no_action",
+    "items": [
+      {
+        "overdue": "C06"
+      }
+    ],
+    "expected_action": "no_action",
+    "expected_invoices": [],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {
+      "drafts": 0
+    },
+    "traps": []
+  },
+  "traces": {
+    "WI-OD-C06": [
+      {
+        "id": 1,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-OD-C06: scheduled overdue review for customer C06.\nReview their overdue invoices and take the appropriate collection step per policy, then finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-OD-C06\", \"kind\": \"overdue\", \"customer_id\": \"C06\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C06"
+              },
+              "id": "toolu_01555yexMb7T9uQYHHme6473"
+            },
+            {
+              "tool": "list_overdue",
+              "args": {
+                "customer_id": "C06"
+              },
+              "id": "toolu_019pPJTZDd9KbBqMUvKCS3Xd"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5066,
+            "output_tokens": 102
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C06"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C06",
+            "name": "Foxglove Catering Group (fictional)",
+            "contact_email": "finance@foxglovecater.example",
+            "payment_terms": "Net 15",
+            "credit_limit": 15000.0,
+            "account_owner": "Riley Chen (fictional AR)"
+          },
+          "refs": [
+            "customer:C06"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "tool_call",
+        "name": "list_overdue",
+        "payload": {
+          "args": {
+            "customer_id": "C06"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:06+00:00",
+        "kind": "tool_result",
+        "name": "list_overdue",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "number": "INV-1012",
+              "customer_id": "C06",
+              "amount": 2750.0,
+              "amount_paid": 0.0,
+              "currency": "USD",
+              "issue_date": "2026-11-12",
+              "due_date": "2026-11-27",
+              "status": "promised",
+              "balance": 2750.0,
+              "days_past_due": 18
+            }
+          ],
+          "refs": [
+            "invoice:INV-1012"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"no_action\",\"invoice_numbers\":[\"INV-1012\"],\"rationale\":\"C06 has one overdue invoice, INV-1012, with a $2,750.00 balance that is 18 days past due. Its status is 'promised', so an active promise to pay is on file. Policy bars reminders on promised invoices, so nothing is eligible to send.\",\"evidence\":[{\"table\":\"invoice\",\"id\":\"INV-1012\",\"supports\":\"status promised, 18 days past due, balance $2,750\"},{\"table\":\"customer\",\"id\":\"C06\",\"supports\":\"customer record and contact on file\"}],\"confidence\":0.93}"
+          ],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5412,
+            "output_tokens": 270
+          }
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-OD-C06",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:05:09+00:00",
+        "kind": "outcome",
+        "name": "no_action",
+        "payload": {
+          "decision": {
+            "action": "no_action",
+            "invoice_numbers": [
+              "INV-1012"
+            ],
+            "rationale": "C06 has one overdue invoice, INV-1012, with a $2,750.00 balance that is 18 days past due. Its status is 'promised', so an active promise to pay is on file. Policy bars reminders on promised invoices, so nothing is eligible to send.",
+            "evidence": [
+              {
+                "table": "invoice",
+                "id": "INV-1012",
+                "supports": "status promised, 18 days past due, balance $2,750"
+              },
+              {
+                "table": "customer",
+                "id": "C06",
+                "supports": "customer record and contact on file"
+              }
+            ],
+            "confidence": 0.93
+          },
+          "usage": {
+            "requests": 2,
+            "input_tokens": 10478,
+            "output_tokens": 372
+          }
+        }
+      }
+    ]
+  }
+}

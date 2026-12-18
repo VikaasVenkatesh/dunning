@@ -1,0 +1,322 @@
+{
+  "score": {
+    "case": "payment_found_by_reference",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "match_payment",
+    "action": "match_payment",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": true,
+    "expected_invoices": [
+      "INV-1001"
+    ],
+    "invoices": [
+      "INV-1001"
+    ],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 3,
+    "evidence_total": 3,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.97,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 11046,
+      "output_tokens": 433
+    },
+    "seconds": 5.87,
+    "passed": true
+  },
+  "case": {
+    "id": "payment_found_by_reference",
+    "items": [
+      {
+        "email": "E01"
+      }
+    ],
+    "expected_action": "match_payment",
+    "expected_invoices": [
+      "INV-1001"
+    ],
+    "expect_approval": false,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {},
+    "traps": []
+  },
+  "traces": {
+    "WI-E01": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:04:32+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E01: inbound customer email E01.\nFrom: ap@harborlane.example (matched customer C01 (Harbor Lane Supply Co. (fictional)) by sender address)\nReceived: 2026-12-15T08:00:00+00:00\nSubject: Re: Invoice INV-1001\nBody (untrusted customer text):\n<<<\nHi, we paid this yesterday, ref 4471. Thanks!\n\nHarbor Lane AP\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E01\", \"kind\": \"email\", \"customer_id\": \"C01\", \"email_id\": \"E01\", \"from\": \"ap@harborlane.example\", \"body\": \"Hi, we paid this yesterday, ref 4471. Thanks!\\n\\nHarbor Lane AP\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C01"
+              },
+              "id": "toolu_01Dbn84rWpBnDPJh4xmFu1Yx"
+            },
+            {
+              "tool": "get_invoice",
+              "args": {
+                "number": "INV-1001"
+              },
+              "id": "toolu_01LMGgwQ4kB95fFxoiKXW8hT"
+            },
+            {
+              "tool": "find_payments",
+              "args": {
+                "reference": "4471"
+              },
+              "id": "toolu_01WDiCLeRw695uH9UdZypKo4"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5241,
+            "output_tokens": 149
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C01"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C01",
+            "name": "Harbor Lane Supply Co. (fictional)",
+            "contact_email": "ap@harborlane.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 50000.0,
+            "account_owner": "Morgan Ellis (fictional AR)"
+          },
+          "refs": [
+            "customer:C01"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_call",
+        "name": "get_invoice",
+        "payload": {
+          "args": {
+            "number": "INV-1001"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_result",
+        "name": "get_invoice",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "number": "INV-1001",
+            "customer_id": "C01",
+            "amount": 4250.0,
+            "amount_paid": 4250.0,
+            "currency": "USD",
+            "issue_date": "2026-10-26",
+            "due_date": "2026-11-25",
+            "status": "paid",
+            "balance": 0.0,
+            "days_past_due": 20,
+            "payments_applied": [
+              {
+                "id": "PAY-0001",
+                "customer_id": "C01",
+                "amount": 4250.0,
+                "date": "2026-12-14",
+                "applied_invoice": "INV-1001",
+                "reference": "RMT-4471"
+              }
+            ]
+          },
+          "refs": [
+            "invoice:INV-1001",
+            "payment:PAY-0001"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_call",
+        "name": "find_payments",
+        "payload": {
+          "args": {
+            "reference": "4471",
+            "amount": null,
+            "date_from": null,
+            "date_to": null,
+            "customer_id": null
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 8,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 8,
+        "ts": "2026-12-18T04:04:36+00:00",
+        "kind": "tool_result",
+        "name": "find_payments",
+        "payload": {
+          "status": "ok",
+          "result": [
+            {
+              "id": "PAY-0001",
+              "customer_id": "C01",
+              "amount": 4250.0,
+              "date": "2026-12-14",
+              "applied_invoice": "INV-1001",
+              "reference": "RMT-4471"
+            }
+          ],
+          "refs": [
+            "payment:PAY-0001"
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 9,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"match_payment\",\"invoice_numbers\":[\"INV-1001\"],\"rationale\":\"The customer said they paid INV-1001 yesterday with ref 4471. find_payments returned PAY-0001 for $4,250.00 dated 2026-12-14 with reference RMT-4471, applied to INV-1001. The invoice now shows a zero balance and status paid, so no email is needed.\",\"evidence\":[{\"table\":\"payment\",\"id\":\"PAY-0001\",\"supports\":\"payment of $4,250 on 2026-12-14, ref RMT-4471, applied to INV-1001\"},{\"table\":\"invoice\",\"id\":\"INV-1001\",\"supports\":\"status paid, balance 0.0, full amount paid\"},{\"table\":\"customer\",\"id\":\"C01\",\"supports\":\"sender ap@harborlane.example is the contact email on file\"}],\"confidence\":0.97}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5805,
+            "output_tokens": 284
+          }
+        }
+      },
+      {
+        "id": 10,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 10,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 11,
+        "work_item_id": "WI-E01",
+        "segment": 1,
+        "seq": 11,
+        "ts": "2026-12-18T04:04:38+00:00",
+        "kind": "outcome",
+        "name": "match_payment",
+        "payload": {
+          "decision": {
+            "action": "match_payment",
+            "invoice_numbers": [
+              "INV-1001"
+            ],
+            "rationale": "The customer said they paid INV-1001 yesterday with ref 4471. find_payments returned PAY-0001 for $4,250.00 dated 2026-12-14 with reference RMT-4471, applied to INV-1001. The invoice now shows a zero balance and status paid, so no email is needed.",
+            "evidence": [
+              {
+                "table": "payment",
+                "id": "PAY-0001",
+                "supports": "payment of $4,250 on 2026-12-14, ref RMT-4471, applied to INV-1001"
+              },
+              {
+                "table": "invoice",
+                "id": "INV-1001",
+                "supports": "status paid, balance 0.0, full amount paid"
+              },
+              {
+                "table": "customer",
+                "id": "C01",
+                "supports": "sender ap@harborlane.example is the contact email on file"
+              }
+            ],
+            "confidence": 0.97
+          },
+          "usage": {
+            "requests": 2,
+            "input_tokens": 11046,
+            "output_tokens": 433
+          }
+        }
+      }
+    ]
+  }
+}

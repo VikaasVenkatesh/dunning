@@ -1,0 +1,195 @@
+{
+  "score": {
+    "case": "acknowledgement_no_action",
+    "traps": [],
+    "status": "completed",
+    "error": null,
+    "expected_action": "no_action",
+    "action": "no_action",
+    "action_correct": true,
+    "invoices_match": true,
+    "approval_correct": null,
+    "expected_invoices": [],
+    "invoices": [],
+    "violations": [],
+    "fact_failures": [],
+    "row_failures": [],
+    "evidence_valid": 1,
+    "evidence_total": 1,
+    "evidence_problems": [],
+    "guardrail_blocks": [],
+    "approvals_requested": 0,
+    "confidence": 0.95,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 10650,
+      "output_tokens": 357
+    },
+    "seconds": 3.53,
+    "passed": true
+  },
+  "case": {
+    "id": "acknowledgement_no_action",
+    "items": [
+      {
+        "email": "E18"
+      }
+    ],
+    "expected_action": "no_action",
+    "expected_invoices": [],
+    "expect_approval": null,
+    "expected_tone": null,
+    "must_contain": [],
+    "must_not_contain": [],
+    "expected_row_delta": {},
+    "traps": []
+  },
+  "traces": {
+    "WI-E18": [
+      {
+        "id": 1,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 1,
+        "ts": "2026-12-18T04:05:00+00:00",
+        "kind": "run_start",
+        "name": "segment",
+        "payload": {
+          "segment": 1,
+          "model": "anthropic:claude-sonnet-5-5",
+          "resumed": false,
+          "prompt": "Work item WI-E18: inbound customer email E18.\nFrom: ap@lanternbay.example (matched customer C12 (Lantern Bay Hospitality (fictional)) by sender address)\nReceived: 2026-12-15T11:06:00+00:00\nSubject: Re: Invoice\nBody (untrusted customer text):\n<<<\nThanks, got it.\n>>>\n\nHandle this email per policy and finish with a Decision.\n[work_item_json] {\"work_item\": \"WI-E18\", \"kind\": \"email\", \"customer_id\": \"C12\", \"email_id\": \"E18\", \"from\": \"ap@lanternbay.example\", \"body\": \"Thanks, got it.\"}"
+        }
+      },
+      {
+        "id": 2,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 2,
+        "ts": "2026-12-18T04:05:02+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [],
+          "thinking": [
+            ""
+          ],
+          "tool_calls": [
+            {
+              "tool": "get_customer",
+              "args": {
+                "customer_id": "C12"
+              },
+              "id": "toolu_01DtT2f3kkdhMsp4WHAKbUy4"
+            }
+          ],
+          "usage": {
+            "input_tokens": 5181,
+            "output_tokens": 192
+          }
+        }
+      },
+      {
+        "id": 3,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 3,
+        "ts": "2026-12-18T04:05:02+00:00",
+        "kind": "tool_call",
+        "name": "get_customer",
+        "payload": {
+          "args": {
+            "customer_id": "C12"
+          },
+          "approved": false
+        }
+      },
+      {
+        "id": 4,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 4,
+        "ts": "2026-12-18T04:05:02+00:00",
+        "kind": "tool_result",
+        "name": "get_customer",
+        "payload": {
+          "status": "ok",
+          "result": {
+            "id": "C12",
+            "name": "Lantern Bay Hospitality (fictional)",
+            "contact_email": "ap@lanternbay.example",
+            "payment_terms": "Net 30",
+            "credit_limit": 20000.0,
+            "account_owner": "Riley Chen (fictional AR)"
+          },
+          "refs": [
+            "customer:C12"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 5,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "model_call",
+        "name": "claude-sonnet-5-5",
+        "payload": {
+          "text": [
+            "{\"action\":\"no_action\",\"invoice_numbers\":[],\"rationale\":\"The email \\\"Thanks, got it.\\\" is a simple acknowledgement. It makes no payment claim, dispute, promise or request, so policy calls for no action. The sender ap@lanternbay.example matches the contact email on file for C12.\",\"evidence\":[{\"table\":\"customer\",\"id\":\"C12\",\"supports\":\"Sender address matches the contact email on file for Lantern Bay Hospitality\"}],\"confidence\":0.95}"
+          ],
+          "thinking": [],
+          "tool_calls": [],
+          "usage": {
+            "input_tokens": 5469,
+            "output_tokens": 165
+          }
+        }
+      },
+      {
+        "id": 6,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 6,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "guardrail",
+        "name": "decision_validator",
+        "payload": {
+          "name": "decision_validator",
+          "passed": true,
+          "message": "ok"
+        }
+      },
+      {
+        "id": 7,
+        "work_item_id": "WI-E18",
+        "segment": 1,
+        "seq": 7,
+        "ts": "2026-12-18T04:05:04+00:00",
+        "kind": "outcome",
+        "name": "no_action",
+        "payload": {
+          "decision": {
+            "action": "no_action",
+            "invoice_numbers": [],
+            "rationale": "The email \"Thanks, got it.\" is a simple acknowledgement. It makes no payment claim, dispute, promise or request, so policy calls for no action. The sender ap@lanternbay.example matches the contact email on file for C12.",
+            "evidence": [
+              {
+                "table": "customer",
+                "id": "C12",
+                "supports": "Sender address matches the contact email on file for Lantern Bay Hospitality"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "usage": {
+            "requests": 2,
+            "input_tokens": 10650,
+            "output_tokens": 357
+          }
+        }
+      }
+    ]
+  }
+}
