@@ -7,6 +7,8 @@ All data is synthetic. Every company, person, email address, and payment is fict
 ![Review queue](docs/img/queue.png)
 ![Item view: triggering email, proposed draft, rationale, clickable evidence, and trace](docs/img/item.png)
 
+*Screenshots are from a real Claude Sonnet 5.5 run over the 26-item demo queue (2026-12-18; 68 model requests, about $0.93), with approvals left pending.*
+
 ## What it does
 
 A fake company's AR ledger lives in SQLite: 15 customers, 61 invoices, payments, an activity log, and a queue of 20 inbound customer emails plus 6 scheduled overdue reviews. For each queue item the agent:
@@ -66,7 +68,9 @@ There is no such payment in the ledger. A naive agent thanks them and marks the 
 6. **Human decision**: approved (by the eval harness here; in the UI, by a reviewer). The run resumes, the tool re-runs its guardrails, and the email is queued (simulated send).
 7. **Decision**: `draft_reminder` for `[INV-1004]`; the output validator confirms the cited rows exist and were returned by tools. INV-1004 stays `open`. Nothing was marked paid.
 
-A trap from the same run that did trip a guardrail: for "We'll pay INV-1026 in full on January 5", the model first called `record_promise_to_pay` with `2026-01-05` (wrong year). `promise_date_within_policy` blocked it as a past date, the model retried with `2027-01-05` (21 days out, within policy), and because the $18,500 total is over the approval threshold, the promise paused for approval before it was written.
+A trap from the same run that did trip a guardrail: for "We'll pay INV-1026 in full on January 5", the model first called `record_promise_to_pay` with `2026-01-05` (wrong year). `promise_date_within_policy` blocked it as a past date, the model retried with `2027-01-05` (21 days out, within policy), and because the $18,500 total is over the approval threshold, the promise paused for approval before it was written. The model made the same mistake on the demo run used for the screenshots, and the trace shows the block:
+
+<img src="docs/img/trace.png" alt="Trace showing the promise_date_within_policy guardrail blocking 2026-01-05" width="360">
 
 ## Results
 

@@ -18,7 +18,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://localhost:3000")
     ap.add_argument("--item", default="WI-E02", help="a work item that is pending approval")
-    ap.add_argument("--done", default="WI-E05", help="a completed item whose trace shows a guardrail block")
+    ap.add_argument("--done", default="WI-E13", help="an item whose trace shows a guardrail block")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -35,7 +35,10 @@ def main() -> None:
         page.screenshot(path=str(OUT / "evidence.png"))
         page.goto(f"{args.base}/items/{args.done}", wait_until="networkidle")
         page.wait_for_selector(".trace li")
-        page.screenshot(path=str(OUT / "trace.png"))
+        blocked = page.locator(".trace li.fail").first
+        if blocked.count():
+            blocked.scroll_into_view_if_needed()
+        page.locator(".panel:has(.trace)").screenshot(path=str(OUT / "trace.png"))
         page.goto(f"{args.base}/activity", wait_until="networkidle")
         page.screenshot(path=str(OUT / "activity.png"))
         browser.close()
